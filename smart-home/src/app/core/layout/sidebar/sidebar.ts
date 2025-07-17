@@ -8,10 +8,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import type { MatDrawer } from '@angular/material/sidenav';
 import { MatSidenavModule } from '@angular/material/sidenav';
+import { Title } from './title/title';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [MatSidenavModule, MatButtonModule, MatIconModule],
+  imports: [MatSidenavModule, MatButtonModule, MatIconModule, Title],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
