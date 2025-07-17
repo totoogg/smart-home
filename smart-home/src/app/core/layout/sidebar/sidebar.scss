@@ -1,6 +1,6 @@
 :host {
   position: relative;
-  background-color: var(--color950);
+  padding-right: 10px;
 
   .sidebarBtn {
     position: absolute;
@@ -19,11 +19,20 @@
   .container {
     height: 100vh;
     background-color: var(--color900);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
   }
 
   .sidenav {
     background-color: var(--color900);
     overflow: hidden;
+
+    @media (max-width: 840px) {
+      max-width: 700px;
+      width: 80%;
+    }
   }
 
   .icon {
@@ -33,8 +42,37 @@
     height: 100%;
     font-size: 48px;
   }
+
+  .content {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+  }
+
+  .title {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    top: 17px;
+    padding-left: 60px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: -50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--color500);
+    }
+  }
 }
 
 :host.hidden {
-  padding-left: 80px;
+  padding-right: 80px;
 }

@@ -1,7 +1,15 @@
 <mat-drawer-container class="container" autosize>
-  <mat-drawer #drawer class="sidenav" mode="side">
-    <app-title></app-title>
+  <mat-drawer
+    #drawer
+    class="sidenav"
+    [mode]="isDesktop() ? 'side' : 'over'"
+    [opened]="isDesktop() ? true : false"
+  >
+    <app-title class="title" title="Smart Home UI"></app-title>
   </mat-drawer>
+  @if (!isDesktop() && drawer.opened) {
+    <mat-drawer-content class="content"></mat-drawer-content>
+  }
 </mat-drawer-container>
 
 <button
