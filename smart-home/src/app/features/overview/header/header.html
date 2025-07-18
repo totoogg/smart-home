@@ -1,1 +1,10 @@
-<p>header works!</p>
+<mat-tab-group
+  mat-stretch-tabs="false"
+  mat-align-tabs="start"
+  class="header"
+  (selectedTabChange)="onTabChanged($event)"
+>
+  @for (item of tabs(); track item.id) {
+    <mat-tab [label]="item.title" />
+  }
+</mat-tab-group>

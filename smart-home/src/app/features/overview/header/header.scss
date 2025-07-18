@@ -1,0 +1,72 @@
+:host {
+  width: 100%;
+  font-size: 2.5rem;
+  color: var(--color300);
+}
+
+:host ::ng-deep {
+  .mat-mdc-tab-label-container {
+    background-color: var(--color900);
+    border-bottom: none;
+
+    @media (max-width: 840px) {
+      padding-left: 70px;
+    }
+  }
+
+  .mdc-tab__content {
+    gap: 8px;
+  }
+
+  .mat-mdc-tab-body-wrapper {
+    padding: 10px;
+  }
+
+  .mat-mdc-tab {
+    .mdc-tab__text-label {
+      color: var(--color500);
+    }
+  }
+
+  .mdc-tab-indicator--active {
+    .mdc-tab-indicator__content {
+      border-color: var(--color300);
+    }
+  }
+
+  .mdc-tab-indicator:hover {
+    border-color: var(--color300);
+  }
+
+  .mdc-tab {
+    transition: all 0.3s ease;
+    font-size: 2.5rem;
+    height: 74px;
+
+    &:hover {
+      background-color: var(--color900);
+
+      .mdc-tab__text-label {
+        color: var(--color300);
+      }
+    }
+
+    &.mdc-tab--active {
+      .mdc-tab__text-label {
+        color: var(--color300);
+      }
+
+      &:hover,
+      &.cdk-focused,
+      &.cdk-mouse-focused {
+        .mdc-tab-indicator__content {
+          border-color: var(--color300);
+        }
+
+        .mdc-tab__text-label {
+          color: var(--color300);
+        }
+      }
+    }
+  }
+}

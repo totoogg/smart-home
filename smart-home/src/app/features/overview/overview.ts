@@ -1,12 +1,33 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
+import { Header } from './header/header';
+import { MatTabsModule } from '@angular/material/tabs';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { DataApi } from '../../core/services/data-api';
 
 @Component({
   selector: 'app-overview',
-  imports: [],
+  imports: [Header, MatTabsModule],
   templateUrl: './overview.html',
   styleUrl: './overview.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Overview {
+  dataApi = inject(DataApi);
 
+  readonly data = toSignal(this.dataApi.data$);
+  readonly tabs = computed(() =>
+    this.data()?.tabs.map((element) => ({
+      title: element.title,
+      id: element.id,
+    })),
+  );
+
+  handleTab(id: string) {
+    console.log(id);
+  }
 }

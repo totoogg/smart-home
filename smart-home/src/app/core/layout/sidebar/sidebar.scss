@@ -1,6 +1,5 @@
 :host {
   position: relative;
-  padding-right: 10px;
 
   .sidebarBtn {
     position: absolute;
@@ -95,8 +94,4 @@
     cursor: default;
     color: var(--color500);
   }
-}
-
-:host.hidden {
-  padding-right: 80px;
 }
