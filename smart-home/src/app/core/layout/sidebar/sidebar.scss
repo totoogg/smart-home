@@ -5,7 +5,7 @@
   .sidebarBtn {
     position: absolute;
     top: 10px;
-    left: 10px;
+    left: 20px;
     z-index: 2;
     padding: 0;
     margin: 0;
@@ -18,7 +18,7 @@
 
   .container {
     height: 100vh;
-    background-color: var(--color900);
+    background-color: var(--color950);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -28,10 +28,25 @@
   .sidenav {
     background-color: var(--color900);
     overflow: hidden;
+    border-radius: 0px;
+    border-right: 1px solid var(--color500);
 
     @media (max-width: 840px) {
       max-width: 700px;
       width: 80%;
+    }
+  }
+
+  .block {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    overflow: hidden;
+
+    @media (max-width: 380px) {
+      gap: 70px;
     }
   }
 
@@ -41,6 +56,7 @@
     width: 100%;
     height: 100%;
     font-size: 48px;
+    color: var(--color500);
   }
 
   .content {
@@ -55,11 +71,10 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
     flex-wrap: wrap;
     width: 100%;
     top: 17px;
-    padding-left: 60px;
+    padding-left: 80px;
 
     &::before {
       content: "";
@@ -70,6 +85,15 @@
       height: 1px;
       background-color: var(--color500);
     }
+  }
+
+  .auth {
+    margin-top: auto;
+  }
+
+  .desktop {
+    cursor: default;
+    color: var(--color500);
   }
 }
 

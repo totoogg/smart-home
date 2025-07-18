@@ -131,6 +131,15 @@ export default tsEslint.config(
       "unicorn/consistent-function-scoping": "off",
       "unicorn/prefer-dom-node-dataset": "off",
       "no-console": "off",
+      "@typescript-eslint/no-explicit-any": "error",
+    },
+  },
+  {
+    files: ["**/*.html"],
+    extends: [...angular.configs.templateAll],
+    rules: {
+      "@angular-eslint/template/no-call-expression": "off",
+      "@angular-eslint/template/i18n": "off",
     },
   },
   {

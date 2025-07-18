@@ -1,0 +1,6 @@
+@for (item of links; track item) {
+  <p class="content" [class.active]="item.active">
+    <mat-icon class="icon">{{ item.icon }}</mat-icon
+    ><span>{{ item.title }}</span>
+  </p>
+}

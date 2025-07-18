@@ -13,10 +13,21 @@ import { Title } from '../../../shared/components/title/title';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
+import { MatDividerModule } from '@angular/material/divider';
+import { NavList } from './nav-list/nav-list';
+import { Auth } from './auth/auth';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [MatSidenavModule, MatButtonModule, MatIconModule, Title],
+  imports: [
+    MatSidenavModule,
+    MatButtonModule,
+    MatIconModule,
+    Title,
+    MatDividerModule,
+    NavList,
+    Auth,
+  ],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
