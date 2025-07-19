@@ -1,1 +1,7 @@
-<app-card [card]="tabs()?.[0]?.cards?.[0]" />
+@for (items of currentCards(); track $index) {
+  <div class="col">
+    @for (item of items; track item.id) {
+      <app-card [card]="item" />
+    }
+  </div>
+}

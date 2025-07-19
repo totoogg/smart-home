@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   inject,
+  signal,
 } from '@angular/core';
 import { Header } from './header/header';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -20,6 +21,7 @@ import { CardList } from './card-list/card-list';
 export class Overview {
   dataApi = inject(DataApi);
 
+  readonly currentTub = signal('');
   readonly data = toSignal(this.dataApi.data$);
   readonly tabs = computed(() => this.data()?.tabs);
 
@@ -28,6 +30,6 @@ export class Overview {
   );
 
   handleTab(id: string) {
-    console.log(id);
+    this.currentTub.set(id);
   }
 }

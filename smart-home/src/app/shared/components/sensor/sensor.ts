@@ -9,7 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './sensor.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '[class]': 'layout()',
+    '[class]': 'layout() + "Sensor"',
   },
 })
 export class Sensor {

@@ -1,9 +1,9 @@
 .switch {
-  font-size: 17px;
+  font-size: 1.5rem;
   position: relative;
   display: inline-block;
-  width: 3.5em;
-  height: 2em;
+  width: 50px;
+  height: 25px;
 }
 
 .switch input {
@@ -19,15 +19,20 @@
   border: 2px solid var(--color500);
   background: var(--color500);
   border-radius: 50px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--color600);
+  }
 }
 
 .slider:before {
   position: absolute;
   content: "";
-  height: 1.4em;
-  width: 1.4em;
-  left: 0.2em;
-  bottom: 0.2em;
+  height: 20px;
+  width: 20px;
+  left: 1px;
+  bottom: 1px;
   background-color: var(--color800);
   border-radius: inherit;
   transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);

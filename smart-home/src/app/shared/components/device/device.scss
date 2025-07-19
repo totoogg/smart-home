@@ -1,0 +1,37 @@
+:host {
+  font-size: 2rem;
+
+  &.horizontalLayoutDevice,
+  &.singleDeviceDevice {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &.verticalLayoutDevice,
+  &.singleDeviceDevice {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    .icon {
+      order: -1;
+    }
+
+    .text {
+      margin-right: auto;
+    }
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+    color: var(--color50);
+  }
+}
