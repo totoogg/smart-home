@@ -3,15 +3,20 @@ import {
   Component,
   computed,
   effect,
+  inject,
   input,
   signal,
 } from '@angular/core';
-import type { Card as CardType } from '../../../core/services/types';
+import type {
+  Card as CardType,
+  ToggleDevice,
+} from '../../../core/services/types';
 import { Device } from '../device/device';
 import { Sensor } from '../sensor/sensor';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { Toggle } from '../toggle/toggle';
+import { DataApi } from '../../../core/services/data-api';
 
 @Component({
   selector: 'app-card',
@@ -21,6 +26,8 @@ import { Toggle } from '../toggle/toggle';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Card {
+  dataApi = inject(DataApi);
+
   readonly card = input<CardType | undefined>();
   readonly layout = computed(() => this.card()?.layout);
   readonly group = computed(() => (this.card()?.items.length ?? 0) > 0);
@@ -46,11 +53,11 @@ export class Card {
     });
   }
 
-  toggleGroup(element: boolean) {
-    console.log(element);
+  toggleGroup(toggle: boolean) {
+    console.log('toggle', toggle);
   }
 
-  toggleElement(element: string) {
-    console.log(element);
+  toggleDevice(toggle: ToggleDevice) {
+    this.dataApi.updateData(this.card()?.id ?? '', toggle);
   }
 }

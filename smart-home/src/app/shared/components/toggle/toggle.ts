@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, model } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  output,
+} from '@angular/core';
 
 @Component({
   selector: 'app-toggle',
@@ -8,9 +13,10 @@ import { ChangeDetectionStrategy, Component, model } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Toggle {
-  readonly value = model<boolean>(false);
+  readonly value = input<boolean>();
+  readonly toggleChange = output<boolean>();
 
   update(newValue: Event) {
-    this.value.set((newValue.target as HTMLInputElement).checked);
+    this.toggleChange.emit((newValue.target as HTMLInputElement).checked);
   }
 }

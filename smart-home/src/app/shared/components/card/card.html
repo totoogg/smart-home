@@ -4,7 +4,7 @@
     <mat-icon class="icon">{{ items()[0].icon }}</mat-icon>
   }
   @if (group() && devices().length > 1) {
-    <app-toggle [(value)]="groupToggle" />
+    <app-toggle [value]="groupToggle()" (toggleChange)="toggleGroup($event)" />
   }
 </div>
 
@@ -18,7 +18,11 @@
       @if (item.type === "sensor") {
         <app-sensor [layout]="layout()" [data]="item" />
       } @else {
-        <app-device [layout]="layout()" [data]="item" />
+        <app-device
+          [layout]="layout()"
+          [data]="item"
+          (id)="toggleDevice($event)"
+        />
       }
     }
   </div>

@@ -1,12 +1,14 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  inject,
   input,
   output,
 } from '@angular/core';
 import type { MatTabChangeEvent } from '@angular/material/tabs';
 import { MatTabsModule } from '@angular/material/tabs';
 import type { Tab } from '../../../core/services/types';
+import { DataApi } from '../../../core/services/data-api';
 
 @Component({
   selector: 'app-header',
@@ -16,6 +18,8 @@ import type { Tab } from '../../../core/services/types';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Header {
+  dataApi = inject(DataApi);
+
   readonly tabs = input<Tab[]>();
   readonly handleTabClick = output<string>();
 
@@ -24,6 +28,7 @@ export class Header {
     const tab = this.tabs()?.[index];
 
     if (tab) {
+      this.dataApi.updateTab(tab.id);
       this.handleTabClick.emit(tab.id);
     }
   }

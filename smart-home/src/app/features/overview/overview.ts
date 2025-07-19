@@ -22,11 +22,11 @@ export class Overview {
   dataApi = inject(DataApi);
 
   readonly currentTub = signal('');
-  readonly data = toSignal(this.dataApi.data$);
-  readonly tabs = computed(() => this.data()?.tabs);
+  readonly data = toSignal(this.dataApi.getAll());
+  readonly tabs = computed(() => this.dataApi.data()?.tabs);
 
   readonly cards = computed(
-    () => this.data()?.tabs.map((element) => element.cards)[0],
+    () => this.dataApi.data()?.tabs.map((element) => element.cards)[0],
   );
 
   handleTab(id: string) {

@@ -27,3 +27,5 @@ export type Value = {
   amount: number;
   unit: string;
 };
+
+export type ToggleDevice = { label: string; state: boolean | null };
