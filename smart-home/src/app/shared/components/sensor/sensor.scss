@@ -1,0 +1,25 @@
+:host {
+  font-size: 1.5rem;
+
+  &.horizontalLayout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  &.verticalLayout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+  }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+    font-size: 48px;
+    color: var(--color50);
+  }
+}

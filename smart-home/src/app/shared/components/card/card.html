@@ -1,0 +1,23 @@
+<div class="title-container">
+  <h2 class="title">{{ card()?.title }}</h2>
+  @if (layout() === "singleDevice") {
+    <mat-icon class="icon">{{ items()[0].icon }}</mat-icon>
+  }
+  @if (group() && devices().length > 0) {
+    <app-toggle [(value)]="groupToggle" />
+  }
+</div>
+
+@if (layout() === "singleDevice") {
+  <h2 [class]="layout()">{{ items()[0].state ? "On" : "Off" }}</h2>
+} @else {
+  <div [class]="layout()">
+    @for (item of items(); track item.label) {
+      @if (item.type === "sensor") {
+        <app-sensor [layout]="layout()" [data]="item" />
+      } @else {
+        <app-device />
+      }
+    }
+  </div>
+}

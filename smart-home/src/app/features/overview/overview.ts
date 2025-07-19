@@ -8,10 +8,11 @@ import { Header } from './header/header';
 import { MatTabsModule } from '@angular/material/tabs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { DataApi } from '../../core/services/data-api';
+import { CardList } from './card-list/card-list';
 
 @Component({
   selector: 'app-overview',
-  imports: [Header, MatTabsModule],
+  imports: [Header, MatTabsModule, CardList],
   templateUrl: './overview.html',
   styleUrl: './overview.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,11 +21,10 @@ export class Overview {
   dataApi = inject(DataApi);
 
   readonly data = toSignal(this.dataApi.data$);
-  readonly tabs = computed(() =>
-    this.data()?.tabs.map((element) => ({
-      title: element.title,
-      id: element.id,
-    })),
+  readonly tabs = computed(() => this.data()?.tabs);
+
+  readonly cards = computed(
+    () => this.data()?.tabs.map((element) => element.cards)[0],
   );
 
   handleTab(id: string) {

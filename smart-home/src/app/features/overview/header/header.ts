@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import type { MatTabChangeEvent } from '@angular/material/tabs';
 import { MatTabsModule } from '@angular/material/tabs';
-import type { Tab } from '../../../core/services/data-api.model';
+import type { Tab } from '../../../core/services/types';
 
 @Component({
   selector: 'app-header',
@@ -16,7 +16,7 @@ import type { Tab } from '../../../core/services/data-api.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Header {
-  readonly tabs = input<Omit<Tab, 'cards'>[]>();
+  readonly tabs = input<Tab[]>();
   readonly handleTabClick = output<string>();
 
   onTabChanged(event: MatTabChangeEvent) {

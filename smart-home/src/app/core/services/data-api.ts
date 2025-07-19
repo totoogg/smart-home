@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import type { Data } from './data-api.model';
+import type { Data } from './types';
 
 @Injectable({
   providedIn: 'root',
