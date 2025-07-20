@@ -1,3 +1,7 @@
 <p class="text">{{ data()?.label }}</p>
-<mat-icon class="icon">{{ data()?.icon }}</mat-icon>
+
+<div class="icon-container" [appHighlightingCard]="state()">
+  <mat-icon class="icon">{{ data()?.icon }}</mat-icon>
+</div>
+
 <app-toggle [value]="state()" (valueChange)="toggleDevice($event)" />

@@ -1,8 +1,7 @@
 :host {
   font-size: 2rem;
 
-  &.horizontalLayoutDevice,
-  &.singleDeviceDevice {
+  &.horizontalLayoutDevice {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -10,8 +9,7 @@
     gap: 10px;
   }
 
-  &.verticalLayoutDevice,
-  &.singleDeviceDevice {
+  &.verticalLayoutDevice {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -19,7 +17,7 @@
     justify-content: center;
     gap: 10px;
 
-    .icon {
+    .icon-container {
       order: -1;
     }
 
@@ -32,6 +30,11 @@
     width: 24px;
     height: 24px;
     font-size: 24px;
-    color: var(--color50);
+  }
+
+  .icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }

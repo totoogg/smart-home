@@ -132,6 +132,7 @@ export default tsEslint.config(
       "unicorn/prefer-dom-node-dataset": "off",
       "no-console": "off",
       "@typescript-eslint/max-params": "off",
+      "@angular-eslint/directive-class-suffix": "off",
       "@typescript-eslint/no-explicit-any": "error",
     },
   },

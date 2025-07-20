@@ -32,11 +32,7 @@ export class Card {
   readonly devices = computed(() =>
     this.items().filter((element) => element.type !== 'sensor'),
   );
-  readonly detected = computed(
-    () =>
-      this.items()[0].value?.unit === 'detected' &&
-      this.items()[0].value?.amount,
-  );
+  readonly detected = computed(() => this.items()[0].state);
 
   readonly groupToggle = computed(() => {
     const devices = this.devices();
@@ -50,6 +46,13 @@ export class Card {
 
   toggleDevice(toggle: ToggleDevice) {
     this.dataApi.updateData(this.card()?.id ?? '', toggle);
+  }
+
+  singleDevice() {
+    this.dataApi.updateData(this.card()?.id ?? '', {
+      label: this.devices()[0].label,
+      state: !this.devices()[0].state,
+    });
   }
 
   updateGroup(toggle: boolean) {

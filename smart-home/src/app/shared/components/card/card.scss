@@ -46,11 +46,20 @@
     font-size: 40px;
     color: var(--color700);
     transition: all 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color50);
+    }
   }
 
   .title-container.active {
     .mat-icon {
       color: var(--color1000);
+
+      &:hover {
+        color: var(--color50);
+      }
     }
   }
 }

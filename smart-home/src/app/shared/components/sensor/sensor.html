@@ -3,6 +3,6 @@
 <p>
   {{
     data()?.value?.amount
-      | formatSensor: data()?.value?.unit : data()?.label === "Weather"
+      | formatSensor: data()?.value?.unit : data()?.value?.amount === 1
   }}
 </p>

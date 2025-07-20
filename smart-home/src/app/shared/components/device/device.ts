@@ -6,12 +6,14 @@ import {
   output,
 } from '@angular/core';
 import type { Item, ToggleDevice } from '../../../core/services/types';
-import { MatIconModule } from '@angular/material/icon';
+import { MatIcon } from '@angular/material/icon';
 import { Toggle } from '../toggle/toggle';
+import { HighlightingCard } from '../../directives/highlighting-card';
 
 @Component({
   selector: 'app-device',
-  imports: [MatIconModule, Toggle],
+  imports: [MatIcon, Toggle, HighlightingCard],
+  standalone: true,
   templateUrl: './device.html',
   styleUrl: './device.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

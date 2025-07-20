@@ -1,14 +1,16 @@
 <div class="title-container" [class.active]="detected()">
   <h2 class="title">{{ card()?.title }}</h2>
-  @if (layout() === "singleDevice" && !devices().length) {
-    <mat-icon class="icon">{{ items()[0].icon }}</mat-icon>
+  @if (layout() === "singleDevice" && devices().length) {
+    <mat-icon class="icon" (click)="singleDevice()">{{
+      items()[0].icon
+    }}</mat-icon>
   }
   @if (devices().length > 1) {
     <app-toggle [value]="groupToggle()" (valueChange)="updateGroup($event)" />
   }
 </div>
 
-@if (layout() === "singleDevice" && !devices().length) {
+@if (layout() === "singleDevice" && devices().length) {
   <h2 [class]="layout()">
     {{ detected() ? "On" : "Off" }}
   </h2>
