@@ -1,3 +1,8 @@
 <p class="text">{{ data()?.label }}</p>
 <mat-icon class="icon">{{ data()?.icon }}</mat-icon>
-<p>{{ data()?.value?.amount }}</p>
+<p>
+  {{
+    data()?.value?.amount
+      | formatSensor: data()?.value?.unit : data()?.label === "Weather"
+  }}
+</p>

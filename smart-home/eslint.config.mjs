@@ -131,6 +131,7 @@ export default tsEslint.config(
       "unicorn/consistent-function-scoping": "off",
       "unicorn/prefer-dom-node-dataset": "off",
       "no-console": "off",
+      "@typescript-eslint/max-params": "off",
       "@typescript-eslint/no-explicit-any": "error",
     },
   },
