@@ -36,7 +36,7 @@ export class DataApi {
   }
 
   updateData(cardId: string, toggle: ToggleDevice) {
-    if (cardId && typeof toggle.state !== 'boolean') return;
+    if (!cardId && typeof toggle.state !== 'boolean') return;
 
     this.data.update((current) => {
       const copy = structuredClone(current);
@@ -68,5 +68,31 @@ export class DataApi {
 
   private checkSameValue(value1: boolean, value2: boolean | null) {
     return value1 === value2;
+  }
+
+  updateGroup(cardId: string, toggle: boolean) {
+    if (!cardId) return;
+
+    this.data.update((current) => {
+      const copy = structuredClone(current);
+
+      const cards = copy?.tabs.find(
+        (element) => element.id === this.currentTab(),
+      )?.cards;
+
+      const card = cards?.find((element) => element.id === cardId);
+
+      this.changeGroup(toggle, card);
+
+      return copy;
+    });
+  }
+
+  private changeGroup(toggle: boolean, card: Card | undefined) {
+    const devices = card?.items.filter((item) => item.type !== 'sensor') ?? [];
+
+    for (const element of devices) {
+      element.state = toggle;
+    }
   }
 }

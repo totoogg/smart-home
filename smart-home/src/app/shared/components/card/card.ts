@@ -2,10 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   inject,
   input,
-  signal,
 } from '@angular/core';
 import type {
   Card as CardType,
@@ -27,12 +25,10 @@ import { DataApi } from '../../../core/services/data-api';
 })
 export class Card {
   dataApi = inject(DataApi);
-
   readonly card = input<CardType | undefined>();
+
   readonly layout = computed(() => this.card()?.layout);
-  readonly group = computed(() => (this.card()?.items.length ?? 0) > 0);
   readonly items = computed(() => this.card()?.items ?? []);
-  readonly groupToggle = signal<boolean>(false);
   readonly devices = computed(() =>
     this.items().filter((element) => element.type !== 'sensor'),
   );
@@ -42,22 +38,21 @@ export class Card {
       this.items()[0].value?.amount,
   );
 
-  constructor() {
-    effect(() => {
-      if (
-        this.devices().length >= 2 &&
-        this.devices().some((element) => element.state)
-      ) {
-        this.groupToggle.set(true);
-      }
-    });
-  }
+  readonly groupToggle = computed(() => {
+    const devices = this.devices();
+    if (devices.length < 2) return false;
 
-  toggleGroup(toggle: boolean) {
-    console.log('toggle', toggle);
-  }
+    const allOn = devices.some((device) => device.state);
+    const allOff = devices.some((device) => !device.state);
+
+    return allOn ? true : allOff ? false : undefined;
+  });
 
   toggleDevice(toggle: ToggleDevice) {
     this.dataApi.updateData(this.card()?.id ?? '', toggle);
+  }
+
+  updateGroup(toggle: boolean) {
+    this.dataApi.updateGroup(this.card()?.id ?? '', toggle);
   }
 }

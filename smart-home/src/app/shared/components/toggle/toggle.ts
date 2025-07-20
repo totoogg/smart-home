@@ -14,9 +14,9 @@ import {
 })
 export class Toggle {
   readonly value = input<boolean>();
-  readonly toggleChange = output<boolean>();
+  readonly valueChange = output<boolean>();
 
   update(newValue: Event) {
-    this.toggleChange.emit((newValue.target as HTMLInputElement).checked);
+    this.valueChange.emit((newValue.target as HTMLInputElement).checked);
   }
 }

@@ -3,8 +3,8 @@
   @if (layout() === "singleDevice" && !devices().length) {
     <mat-icon class="icon">{{ items()[0].icon }}</mat-icon>
   }
-  @if (group() && devices().length > 1) {
-    <app-toggle [value]="groupToggle()" (toggleChange)="toggleGroup($event)" />
+  @if (devices().length > 1) {
+    <app-toggle [value]="groupToggle()" (valueChange)="updateGroup($event)" />
   }
 </div>
 

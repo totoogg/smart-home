@@ -1,10 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  effect,
+  computed,
   input,
   output,
-  signal,
 } from '@angular/core';
 import type { Item, ToggleDevice } from '../../../core/services/types';
 import { MatIconModule } from '@angular/material/icon';
@@ -24,13 +23,7 @@ export class Device {
   readonly layout = input<string>();
   readonly data = input<Item>();
   readonly id = output<ToggleDevice>();
-  readonly toggle = signal<boolean>(false);
-
-  constructor() {
-    effect(() => {
-      this.toggle.set(this.data()?.state ?? false);
-    });
-  }
+  readonly state = computed(() => this.data()?.state ?? false);
 
   toggleDevice(toggle: boolean) {
     this.id.emit({
