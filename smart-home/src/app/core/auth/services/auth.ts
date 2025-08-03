@@ -10,10 +10,10 @@ import type { AuthResponse, AuthTypes } from './auth-types';
 export class Auth {
   http = inject(HttpClient);
 
-  private readonly dataUrl = 'http://localhost:3004/api/user/login';
+  private readonly dataUrl = 'user/login';
 
   private readonly token = signal<AuthResponse | null>(null);
-  readonly token$ = computed(() => this.token);
+  readonly token$ = computed(() => this.token()?.token);
   readonly error = signal<number | null>(null);
 
   login(loginData: AuthTypes): Observable<HttpErrorResponse | AuthResponse> {
@@ -21,7 +21,7 @@ export class Auth {
       .post<HttpErrorResponse | AuthResponse>(this.dataUrl, loginData)
       .pipe(
         tap((data) => {
-          console.log(data);
+          this.token.set(data as AuthResponse);
         }),
         catchError((error: HttpErrorResponse) => {
           this.error.set(error.status);
