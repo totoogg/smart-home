@@ -4,6 +4,7 @@ import { tap, type Observable } from 'rxjs';
 import type { AuthResponse, AuthTypes } from './auth-types';
 import { LocalStorage } from './local-storage';
 import { Router } from '@angular/router';
+import { Loading } from '../../services/loading';
 
 @Injectable({
   providedIn: 'root',
@@ -12,6 +13,7 @@ export class Auth {
   private readonly http = inject(HttpClient);
   private readonly local = inject(LocalStorage);
   private readonly router = inject(Router);
+  private readonly loading = inject(Loading);
 
   private readonly dataUrl = 'user/login';
 
@@ -26,12 +28,14 @@ export class Auth {
   }
 
   login(loginData: AuthTypes): Observable<AuthResponse> {
+    this.loading.setIsLoading(true);
     return this.http.post<AuthResponse>(this.dataUrl, loginData).pipe(
       tap((data: AuthResponse) => {
         this.setErrorStatus(null);
         this.token.set(data);
         this.local.saveToken(data);
         void this.router.navigate(['/dashboard', '1', '1']);
+        this.loading.setIsLoading(false);
       }),
     );
   }
@@ -42,6 +46,8 @@ export class Auth {
   }
 
   async initialization(): Promise<void> {
+    this.loading.setIsLoading(true);
+
     const token = this.local.getToken();
 
     if (token) {
@@ -52,5 +58,6 @@ export class Auth {
         console.error('Navigation error:', error);
       }
     }
+    this.loading.setIsLoading(false);
   }
 }

@@ -28,9 +28,13 @@ import { lastValueFrom } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Auth {
-  auth = inject(AuthService);
+  readonly auth = inject(AuthService);
   private readonly formBuilder = inject(FormBuilder);
   readonly hide = signal(true);
+
+  constructor() {
+    void this.auth.initialization();
+  }
 
   login = this.formBuilder.group({
     login: ['', [Validators.required]],

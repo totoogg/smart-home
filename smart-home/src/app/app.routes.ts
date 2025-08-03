@@ -28,8 +28,8 @@ export const routes: Routes = [
     title: '404',
     path: '**',
     loadComponent: async () =>
-      import('./features/overview/overview').then(
-        (module_) => module_.Overview,
+      import('./features/not-found/not-found').then(
+        (module_) => module_.NotFound,
       ),
   },
 ];

@@ -1,17 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Auth } from './core/auth/services/auth';
+import { Loading } from './core/services/loading';
+import { Loading as LoadingComponent } from './shared/components/loading/loading';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, LoadingComponent],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  private readonly auth = inject(Auth);
-
-  constructor() {
-    void this.auth.initialization();
-  }
+  readonly isLoading = inject(Loading);
 }
