@@ -1,0 +1,40 @@
+<div class="background"></div>
+
+<form class="form" [formGroup]="login" (ngSubmit)="onSubmit()">
+  <h2 class="title">Welcome home!</h2>
+  <mat-form-field class="input">
+    <mat-label>Username</mat-label>
+    <input required matInput formControlName="login" />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Password</mat-label>
+    <input
+      matInput
+      required
+      formControlName="password"
+      [type]="hide() ? 'password' : 'text'"
+    />
+    <button
+      type="button"
+      matIconButton
+      matSuffix
+      [attr.aria-label]="'Hide password'"
+      [attr.aria-pressed]="hide()"
+      (click)="clickEvent($event)"
+    >
+      <mat-icon>{{ hide() ? "visibility_off" : "visibility" }}</mat-icon>
+    </button>
+  </mat-form-field>
+  @if (auth.error()) {
+    <p class="error">
+      @if (auth.error() === 401) {
+        Invalid login or password.
+      } @else {
+        Unknown error occurred. Please try again later.
+      }
+    </p>
+  }
+  <button type="submit" matButton="filled" [disabled]="!login.valid">
+    {{ "log in" | uppercase }}
+  </button>
+</form>

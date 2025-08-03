@@ -10,10 +10,11 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { DataApi } from '../../core/services/data-api';
 import { CardList } from './card-list/card-list';
+import { Layout } from '../../core/layout/layout';
 
 @Component({
   selector: 'app-overview',
-  imports: [Header, MatTabsModule, CardList],
+  imports: [Header, MatTabsModule, CardList, Layout],
   templateUrl: './overview.html',
   styleUrl: './overview.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,0 +1,109 @@
+:host {
+  font-size: 2rem;
+
+  .background {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background:
+      linear-gradient(45deg, rgba(0, 0, 0, 0.7), transparent),
+      url("../../../assets/background.jpg") center;
+    background-size: cover;
+    z-index: 1;
+  }
+
+  .form {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: var(--color800);
+    z-index: 2;
+  }
+
+  .input {
+    width: 100%;
+  }
+
+  .error {
+    margin-bottom: 20px;
+    color: var(--color1200);
+    font-size: 1.5rem;
+  }
+
+  .title {
+    margin-bottom: 20px;
+    color: var(--color300);
+  }
+
+  button {
+    font-size: 2rem;
+  }
+}
+
+:host ::ng-deep {
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: var(--color700);
+
+    .mdc-floating-label {
+      color: var(--color300);
+      font-size: 2rem;
+
+      &:hover {
+        color: var(--color400);
+      }
+    }
+
+    &.mdc-text-field--focused .mdc-floating-label {
+      color: var(--color300);
+      font-size: 2rem;
+    }
+
+    & .mdc-text-field__input {
+      color: var(--color300);
+      font-size: 2rem;
+      caret-color: var(--color300);
+    }
+
+    & .mdc-line-ripple {
+      &::after,
+      &::before {
+        border-bottom-color: var(--color300);
+      }
+    }
+
+    &:not(.mdc-text-field--focused):hover .mdc-floating-label {
+      color: var(--color400);
+    }
+
+    & .mat-mdc-button-base .mat-icon {
+      color: var(--color300);
+
+      &:hover {
+        color: var(--color400);
+      }
+    }
+
+    &.mdc-text-field--invalid {
+      &:not(.mdc-text-field--disabled):hover .mdc-floating-label {
+        color: var(--color1100);
+      }
+
+      & .mdc-floating-label {
+        color: var(--color1200);
+      }
+
+      &.mdc-text-field--focused .mdc-floating-label {
+        color: var(--color1200);
+      }
+    }
+  }
+}
