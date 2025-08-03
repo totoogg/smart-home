@@ -1,6 +1,19 @@
-import type { HttpInterceptorFn } from '@angular/common/http';
-import { throwError } from 'rxjs';
+import type {
+  HttpErrorResponse,
+  HttpInterceptorFn,
+} from '@angular/common/http';
+import { inject } from '@angular/core';
 import { catchError } from 'rxjs/operators';
+import { Auth } from '../auth/services/auth';
+import { throwError } from 'rxjs';
 
-export const errorInterceptor: HttpInterceptorFn = (request, next) =>
-  next(request).pipe(catchError((error) => throwError(() => error.error)));
+export const errorInterceptor: HttpInterceptorFn = (request, next) => {
+  const authService = inject(Auth);
+
+  return next(request).pipe(
+    catchError((error: HttpErrorResponse) => {
+      authService.setErrorStatus(error.status);
+      return throwError(() => error.status);
+    }),
+  );
+};

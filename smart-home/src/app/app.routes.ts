@@ -1,4 +1,6 @@
 import type { Routes } from '@angular/router';
+import { loginGuard } from './core/auth/guards/login-guard';
+import { authGuard } from './core/auth/guards/auth-guard';
 
 export const routes: Routes = [
   {
@@ -9,12 +11,14 @@ export const routes: Routes = [
   {
     title: 'Login',
     path: 'login',
+    canActivate: [loginGuard],
     loadComponent: async () =>
       import('./core/auth/auth').then((module_) => module_.Auth),
   },
   {
     title: 'Dashboard',
     path: 'dashboard/:dashboardId/:tabId',
+    canActivate: [authGuard],
     loadComponent: async () =>
       import('./features/overview/overview').then(
         (module_) => module_.Overview,

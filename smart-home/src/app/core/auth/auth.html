@@ -25,9 +25,9 @@
       <mat-icon>{{ hide() ? "visibility_off" : "visibility" }}</mat-icon>
     </button>
   </mat-form-field>
-  @if (auth.error()) {
+  @if (auth.error$()) {
     <p class="error">
-      @if (auth.error() === 401) {
+      @if (auth.error$() === 401) {
         Invalid login or password.
       } @else {
         Unknown error occurred. Please try again later.

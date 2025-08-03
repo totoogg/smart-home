@@ -1,32 +1,56 @@
-import type { HttpErrorResponse } from '@angular/common/http';
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { catchError, of, tap, type Observable } from 'rxjs';
+import { tap, type Observable } from 'rxjs';
 import type { AuthResponse, AuthTypes } from './auth-types';
+import { LocalStorage } from './local-storage';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Auth {
-  http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
+  private readonly local = inject(LocalStorage);
+  private readonly router = inject(Router);
 
   private readonly dataUrl = 'user/login';
 
   private readonly token = signal<AuthResponse | null>(null);
   readonly token$ = computed(() => this.token()?.token);
-  readonly error = signal<number | null>(null);
 
-  login(loginData: AuthTypes): Observable<HttpErrorResponse | AuthResponse> {
-    return this.http
-      .post<HttpErrorResponse | AuthResponse>(this.dataUrl, loginData)
-      .pipe(
-        tap((data) => {
-          this.token.set(data as AuthResponse);
-        }),
-        catchError((error: HttpErrorResponse) => {
-          this.error.set(error.status);
-          return of(error);
-        }),
-      );
+  private readonly error = signal<number | null>(null);
+  readonly error$ = computed(() => this.error());
+
+  setErrorStatus(status: number | null): void {
+    this.error.set(status);
+  }
+
+  login(loginData: AuthTypes): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(this.dataUrl, loginData).pipe(
+      tap((data: AuthResponse) => {
+        this.setErrorStatus(null);
+        this.token.set(data);
+        this.local.saveToken(data);
+        void this.router.navigate(['/dashboard', '1', '1']);
+      }),
+    );
+  }
+
+  logOut() {
+    this.local.destroyToken();
+    void this.router.navigate(['/login']);
+  }
+
+  async initialization(): Promise<void> {
+    const token = this.local.getToken();
+
+    if (token) {
+      this.token.set(token);
+      try {
+        await this.router.navigate(['/dashboard', '1', '1']);
+      } catch (error) {
+        console.error('Navigation error:', error);
+      }
+    }
   }
 }
