@@ -13,7 +13,7 @@ export const errorInterceptor: HttpInterceptorFn = (request, next) => {
   return next(request).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401) {
-        authService.logOut();
+        void authService.logOut();
       }
 
       authService.setErrorStatus(error.status);

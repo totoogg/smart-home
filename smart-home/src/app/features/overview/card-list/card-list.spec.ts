@@ -1,4 +1,5 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import type { ComponentFixture } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 
 import { CardList } from './card-list';
 
@@ -8,9 +9,8 @@ describe('CardList', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CardList]
-    })
-    .compileComponents();
+      imports: [CardList],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(CardList);
     component = fixture.componentInstance;

@@ -1,4 +1,5 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import type { ComponentFixture } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 
 import { Toggle } from './toggle';
 
@@ -8,9 +9,8 @@ describe('Toggle', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Toggle]
-    })
-    .compileComponents();
+      imports: [Toggle],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Toggle);
     component = fixture.componentInstance;
