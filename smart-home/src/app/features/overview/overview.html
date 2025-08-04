@@ -1,6 +1,6 @@
 <app-layout>
   <div class="wrapper">
-    <app-header [tabs]="tabs()" (handleTabClick)="handleTab($event)" />
-    <app-card-list [tabs]="tabs()" [currentTub]="currentTub()" />
+    <app-header [tabs]="tabs()" (handleTabClick)="handleTabSelected($event)" />
+    <app-card-list [tabs]="tabs()" [currentTub]="activeTabId()" />
   </div>
 </app-layout>

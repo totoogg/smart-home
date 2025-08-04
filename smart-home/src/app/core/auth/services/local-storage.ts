@@ -9,7 +9,7 @@ export class LocalStorage {
   getToken() {
     try {
       const data = localStorage.getItem(USER_TOKEN);
-      return data ? { token: JSON.parse(data) } : null;
+      return data ? { token: JSON.parse(data).token } : null;
     } catch {
       return null;
     }

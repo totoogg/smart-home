@@ -29,3 +29,14 @@ export type Value = {
 };
 
 export type ToggleDevice = { label: string; state: boolean | null };
+
+export type ProfileData = {
+  fullName: string;
+  initials: string;
+};
+
+export type Dashboards = {
+  id: string;
+  title: string;
+  icon: string;
+};

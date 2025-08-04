@@ -3,34 +3,47 @@ import {
   Component,
   computed,
   inject,
-  signal,
 } from '@angular/core';
 import { Header } from './header/header';
-import { MatTabsModule } from '@angular/material/tabs';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { DataApi } from '../../core/services/data-api';
 import { CardList } from './card-list/card-list';
 import { Layout } from '../../core/layout/layout';
+import { ActivatedRoute, Router } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs/operators';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-overview',
-  imports: [Header, MatTabsModule, CardList, Layout],
+  imports: [Header, CardList, Layout],
+  standalone: true,
   templateUrl: './overview.html',
   styleUrl: './overview.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Overview {
   dataApi = inject(DataApi);
+  router = inject(Router);
+  activeRoute = inject(ActivatedRoute);
 
-  readonly currentTub = signal('');
-  readonly data = toSignal(this.dataApi.getAll());
-  readonly tabs = computed(() => this.dataApi.data()?.tabs);
-
-  readonly cards = computed(
-    () => this.dataApi.data()?.tabs.map((element) => element.cards)[0],
+  readonly params = toSignal(
+    this.activeRoute.params.pipe(
+      takeUntilDestroyed(),
+      map((parameters) => ({
+        dashboardId: parameters['dashboardId'] ?? '',
+        tabId: parameters['tabId'] ?? '',
+      })),
+    ),
   );
 
-  handleTab(id: string) {
-    this.currentTub.set(id);
+  readonly tabs = computed(() => this.dataApi.dataTabs()?.tabs ?? []);
+
+  readonly activeTabId = computed(() => (this.params()?.tabId ?? '') as string);
+
+  handleTabSelected(tabId: string) {
+    const parameters = this.params();
+    if (parameters?.dashboardId) {
+      void this.router.navigate(['/dashboard', parameters.dashboardId, tabId]);
+    }
   }
 }

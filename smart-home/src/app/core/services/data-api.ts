@@ -1,32 +1,53 @@
-import type { HttpErrorResponse } from '@angular/common/http';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import type { Card, Data, ToggleDevice } from './types';
-import type { Observable } from 'rxjs';
-import { catchError, of, retry, tap } from 'rxjs';
+import type { Card, Dashboards, Data, ToggleDevice } from './types';
+import { lastValueFrom, retry, tap } from 'rxjs';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DataApi {
   http = inject(HttpClient);
+  router = inject(Router);
 
-  private readonly dataUrl =
-    'https://raw.githubusercontent.com/rolling-scopes-school/tasks/master/tasks/angular-smart-home-ui/mock-data.json';
+  private readonly dataUrl = 'dashboards';
 
-  data$ = this.http.get<Data>(this.dataUrl);
+  readonly dataDashboards = signal<Dashboards[]>([]);
+  readonly dataTabs = signal<Data | null>(null);
 
-  readonly data = signal<Data | null>(null);
   readonly currentTab = signal<string | null>(null);
 
-  getAll(): Observable<Data | string> {
-    return this.http.get<Data>(this.dataUrl).pipe(
-      retry(2),
-      tap((data) => {
-        this.data.set(data);
-      }),
-      catchError((error: HttpErrorResponse) =>
-        of(`Bad Promise: ${error.message}`),
+  async initializeDashboard() {
+    const dashboards = await this.getDashboards();
+
+    if (dashboards.length > 0) {
+      await this.getTabById(dashboards[0].id);
+    } else {
+      void this.router.navigate(['/dashboard', null, null]);
+    }
+  }
+
+  private async getDashboards(): Promise<Dashboards[]> {
+    return lastValueFrom(
+      this.http.get<Dashboards[]>(this.dataUrl).pipe(
+        retry(2),
+        tap((data) => {
+          this.dataDashboards.set(data);
+        }),
+      ),
+    );
+  }
+
+  async getTabById(id: string): Promise<Data> {
+    return lastValueFrom(
+      this.http.get<Data>(`${this.dataUrl}/${id}`).pipe(
+        retry(2),
+        tap((data) => {
+          this.dataTabs.set(data);
+          this.updateTab(data.tabs[0].id);
+          void this.router.navigate(['/dashboard', id, data.tabs[0].id]);
+        }),
       ),
     );
   }
@@ -38,7 +59,7 @@ export class DataApi {
   updateData(cardId: string, toggle: ToggleDevice) {
     if (!cardId && typeof toggle.state !== 'boolean') return;
 
-    this.data.update((current) => {
+    this.dataTabs.update((current) => {
       const copy = structuredClone(current);
 
       const cards = copy?.tabs.find(
@@ -73,7 +94,7 @@ export class DataApi {
   updateGroup(cardId: string, toggle: boolean) {
     if (!cardId) return;
 
-    this.data.update((current) => {
+    this.dataTabs.update((current) => {
       const copy = structuredClone(current);
 
       const cards = copy?.tabs.find(

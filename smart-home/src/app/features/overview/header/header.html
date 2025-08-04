@@ -2,9 +2,10 @@
   mat-stretch-tabs="false"
   mat-align-tabs="start"
   class="header"
+  [selectedIndex]="activeTabIndex()"
   (selectedTabChange)="onTabChanged($event)"
 >
-  @for (item of tabs(); track item.id) {
+  @for (item of tabs(); track $index) {
     <mat-tab [label]="item.title" />
   }
 </mat-tab-group>
