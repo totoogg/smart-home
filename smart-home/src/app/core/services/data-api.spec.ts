@@ -1,9 +1,8 @@
+import { DataApi } from './data-api';
 import { TestBed } from '@angular/core/testing';
 
-import { DataApi } from './data-api';
-
 describe('DataApi', () => {
-  let service: DataApi;
+  let service: DataApi = TestBed.createComponent(DataApi).componentInstance;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

@@ -1,5 +1,11 @@
-import { effect, ElementRef, Renderer2 } from '@angular/core';
-import { Directive, inject, input } from '@angular/core';
+import {
+  Directive,
+  ElementRef,
+  Renderer2,
+  effect,
+  inject,
+  input,
+} from '@angular/core';
 
 @Directive({
   selector: '[appHighlightingCard]',
@@ -18,7 +24,7 @@ export class HighlightingCard {
     });
   }
 
-  private updateHighlighting(isActive: boolean) {
+  private updateHighlighting(isActive: boolean): void {
     if (isActive) {
       this.renderer.setStyle(
         this.el.nativeElement,

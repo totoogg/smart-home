@@ -1,14 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  inject,
   input,
   output,
 } from '@angular/core';
-import type { MatTabChangeEvent } from '@angular/material/tabs';
-import { MatTabsModule } from '@angular/material/tabs';
-import type { Tab } from '../../../core/services/types';
-import { DataApi } from '../../../core/services/data-api';
+import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
+import type { Tab } from '../../../core/interfaces/types/models/types';
 
 @Component({
   selector: 'app-header',
@@ -18,17 +15,14 @@ import { DataApi } from '../../../core/services/data-api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Header {
-  dataApi = inject(DataApi);
-
   readonly tabs = input<Tab[]>();
   readonly handleTabClick = output<string>();
 
-  onTabChanged(event: MatTabChangeEvent) {
-    const { index } = event;
-    const tab = this.tabs()?.[index];
+  onTabChanged(event: MatTabChangeEvent): void {
+    const { index } = event,
+      tab = this.tabs()?.[index];
 
     if (tab) {
-      this.dataApi.updateTab(tab.id);
       this.handleTabClick.emit(tab.id);
     }
   }

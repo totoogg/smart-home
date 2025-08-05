@@ -1,3 +1,4 @@
+import { Card, Tab } from '../../core/interfaces/types/models/types';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -5,11 +6,10 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { CardList } from './card-list/card-list';
+import { DataApi } from '../../core/services/data-api';
 import { Header } from './header/header';
 import { MatTabsModule } from '@angular/material/tabs';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { DataApi } from '../../core/services/data-api';
-import { CardList } from './card-list/card-list';
 
 @Component({
   selector: 'app-overview',
@@ -22,14 +22,26 @@ export class Overview {
   dataApi = inject(DataApi);
 
   readonly currentTub = signal('');
-  readonly data = toSignal(this.dataApi.getAll());
-  readonly tabs = computed(() => this.dataApi.data()?.tabs);
+  readonly tabs = computed(this.computeTabs.bind(this));
 
-  readonly cards = computed(
-    () => this.dataApi.data()?.tabs.map((element) => element.cards)[0],
-  );
+  readonly cards = computed(this.computeCards.bind(this));
 
-  handleTab(id: string) {
+  constructor() {
+    this.dataApi.getAll();
+  }
+
+  handleTab(id: string): void {
     this.currentTub.set(id);
+    this.dataApi.updateTab(id);
+  }
+
+  private computeTabs(): Tab[] {
+    return this.dataApi.data()?.tabs ?? [];
+  }
+
+  private computeCards(): Card[] | undefined {
+    const index = 0;
+
+    return this.dataApi.data()?.tabs.map((element) => element.cards)[index];
   }
 }

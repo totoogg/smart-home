@@ -1,20 +1,22 @@
 import {
+  Card as CardType,
+  Item,
+  ToggleCardDevice,
+  ToggleDevice,
+  ToggleGroupDevice,
+} from '../../../core/interfaces/types/models/types';
+import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  inject,
   input,
+  output,
 } from '@angular/core';
-import type {
-  Card as CardType,
-  ToggleDevice,
-} from '../../../core/services/types';
 import { Device } from '../device/device';
-import { Sensor } from '../sensor/sensor';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { Sensor } from '../sensor/sensor';
 import { Toggle } from '../toggle/toggle';
-import { DataApi } from '../../../core/services/data-api';
 
 @Component({
   selector: 'app-card',
@@ -24,38 +26,69 @@ import { DataApi } from '../../../core/services/data-api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Card {
-  dataApi = inject(DataApi);
   readonly card = input<CardType | undefined>();
+  readonly toggleCardDevice = output<ToggleCardDevice>();
+  readonly toggleGroupDevice = output<ToggleGroupDevice>();
 
-  readonly layout = computed(() => this.card()?.layout);
-  readonly items = computed(() => this.card()?.items ?? []);
-  readonly devices = computed(() =>
-    this.items().filter((element) => element.type !== 'sensor'),
-  );
-  readonly detected = computed(() => this.items()[0].state);
+  readonly layout = computed(this.computeLayout.bind(this));
+  readonly items = computed(this.computeItems.bind(this));
+  readonly devices = computed(this.computeDevices.bind(this));
+  readonly detected = computed(this.computeDetected.bind(this));
 
-  readonly groupToggle = computed(() => {
-    const devices = this.devices();
-    if (devices.length < 2) return false;
+  readonly groupToggle = computed(this.computeGroupToggle.bind(this));
 
-    const allOn = devices.some((device) => device.state);
-    const allOff = devices.some((device) => !device.state);
+  readonly isSingleDevice = computed(this.computeIsSingleDevice.bind(this));
 
-    return allOn ? true : allOff ? false : undefined;
-  });
-
-  toggleDevice(toggle: ToggleDevice) {
-    this.dataApi.updateData(this.card()?.id ?? '', toggle);
+  toggleDevice(toggle: ToggleDevice): void {
+    this.toggleCardDevice.emit({ id: this.card()?.id ?? '', devices: toggle });
   }
 
-  singleDevice() {
-    this.dataApi.updateData(this.card()?.id ?? '', {
-      label: this.devices()[0].label,
-      state: !this.devices()[0].state,
+  singleDevice(): void {
+    const index = 0;
+
+    this.toggleCardDevice.emit({
+      id: this.card()?.id ?? '',
+      devices: {
+        label: this.devices()[index].label,
+        state: !(this.devices()[index].state ?? false),
+      },
     });
   }
 
-  updateGroup(toggle: boolean) {
-    this.dataApi.updateGroup(this.card()?.id ?? '', toggle);
+  updateGroup(toggle: boolean): void {
+    this.toggleGroupDevice.emit({ id: this.card()?.id ?? '', toggle });
+  }
+
+  private computeLayout(): string {
+    return this.card()?.layout ?? '';
+  }
+
+  private computeItems(): Item[] {
+    return this.card()?.items ?? [];
+  }
+
+  private computeDevices(): Item[] {
+    return this.items().filter((element) => element.type !== 'sensor');
+  }
+
+  private computeDetected(): boolean | undefined {
+    const index = 0;
+
+    return this.items()[index].state;
+  }
+
+  private computeGroupToggle(): boolean {
+    const column = 2,
+      devices = this.devices();
+
+    if (devices.length < column) return false;
+
+    return devices.some((device) => device.state === true);
+  }
+
+  private computeIsSingleDevice(): boolean {
+    const length = 0;
+
+    return this.layout() === 'singleDevice' && this.devices().length > length;
   }
 }

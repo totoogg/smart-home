@@ -1,36 +1,45 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  HostBinding,
   computed,
   input,
   output,
 } from '@angular/core';
-import type { Item, ToggleDevice } from '../../../core/services/types';
+import type {
+  Item,
+  ToggleDevice,
+} from '../../../core/interfaces/types/models/types';
+import { HighlightingCard } from '../../directives/highlighting-card';
 import { MatIcon } from '@angular/material/icon';
 import { Toggle } from '../toggle/toggle';
-import { HighlightingCard } from '../../directives/highlighting-card';
 
 @Component({
   selector: 'app-device',
   imports: [MatIcon, Toggle, HighlightingCard],
-  standalone: true,
   templateUrl: './device.html',
   styleUrl: './device.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '[class]': 'layout() + "Device"',
-  },
 })
 export class Device {
   readonly layout = input<string>();
   readonly data = input<Item>();
   readonly id = output<ToggleDevice>();
-  readonly state = computed(() => this.data()?.state ?? false);
+  readonly state = computed(this.computeState.bind(this));
 
-  toggleDevice(toggle: boolean) {
+  @HostBinding('class')
+  get hostClass(): string {
+    return `${this.layout()}Device`;
+  }
+
+  toggleDevice(toggle: boolean): void {
     this.id.emit({
       label: this.data()?.label ?? '',
       state: toggle,
     });
+  }
+
+  private computeState(): boolean {
+    return this.data()?.state ?? false;
   }
 }

@@ -1,11 +1,9 @@
-import type { ComponentFixture } from '@angular/core/testing';
-import { TestBed } from '@angular/core/testing';
-
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Header } from './header';
 
 describe('Header', () => {
-  let component: Header;
-  let fixture: ComponentFixture<Header>;
+  let component: Header = TestBed.createComponent(Header).componentInstance,
+    fixture: ComponentFixture<Header> = TestBed.createComponent(Header);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({

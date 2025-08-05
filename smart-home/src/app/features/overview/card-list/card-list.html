@@ -1,7 +1,11 @@
 @for (items of currentCards(); track $index) {
   <div class="col">
     @for (item of items; track item.id) {
-      <app-card [card]="item" />
+      <app-card
+        [card]="item"
+        (toggleCardDevice)="toggleCardDevice($event)"
+        (toggleGroupDevice)="toggleGroupDevice($event)"
+      />
     }
   </div>
 }
