@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { computed, inject, Injectable, signal } from '@angular/core';
-import { lastValueFrom, tap, type Observable } from 'rxjs';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { type Observable, lastValueFrom, tap } from 'rxjs';
 import type { AuthResponse, AuthTypes } from './auth-types';
 import { LocalStorage } from './local-storage';
 import { Router } from '@angular/router';

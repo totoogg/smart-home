@@ -1,5 +1,5 @@
 import type { OnDestroy, OnInit } from '@angular/core';
-import { ElementRef, input, Renderer2 } from '@angular/core';
+import { ElementRef, Renderer2, input } from '@angular/core';
 import { Directive, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { NavigationEnd } from '@angular/router';

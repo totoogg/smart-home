@@ -1,17 +1,17 @@
+import { ActivatedRoute, Router } from '@angular/router';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
   inject,
 } from '@angular/core';
-import { Header } from './header/header';
-import { DataApi } from '../../core/services/data-api';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { CardList } from './card-list/card-list';
+import { DataApi } from '../../core/services/data-api';
+import { Header } from './header/header';
 import { Layout } from '../../core/layout/layout';
-import { ActivatedRoute, Router } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs/operators';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Tab } from '../../core/interfaces/types/models/types';
+import { map } from 'rxjs';
 
 @Component({
   selector: 'app-overview',
@@ -27,23 +27,29 @@ export class Overview {
   activeRoute = inject(ActivatedRoute);
 
   readonly params = toSignal(
-    this.activeRoute.params.pipe(
+    this.activeRoute.paramMap.pipe(
       takeUntilDestroyed(),
-      map((parameters) => ({
-        dashboardId: parameters['dashboardId'] ?? '',
-        tabId: parameters['tabId'] ?? '',
+      map((parameterMap) => ({
+        dashboardId: parameterMap.get('dashboardId') ?? '',
+        tabId: parameterMap.get('tabId') ?? '',
       })),
     ),
   );
 
-  readonly tabs = computed(() => this.dataApi.dataTabs()?.tabs ?? []);
+  readonly tabs = computed(this.computeTabs.bind(this));
 
-  readonly activeTabId = computed(() => (this.params()?.tabId ?? '') as string);
+  readonly activeTabId = computed(this.computeActiveTabId.bind(this));
 
-  handleTabSelected(tabId: string) {
+  async handleTabSelected(tabId: string): Promise<void> {
     const parameters = this.params();
-    if (parameters?.dashboardId) {
-      void this.router.navigate(['/dashboard', parameters.dashboardId, tabId]);
-    }
+    await this.router.navigate(['/dashboard', parameters?.dashboardId, tabId]);
+  }
+
+  private computeTabs(): Tab[] {
+    return this.dataApi.dataTabs()?.tabs ?? [];
+  }
+
+  private computeActiveTabId(): string {
+    return String(this.params()?.tabId ?? '');
   }
 }

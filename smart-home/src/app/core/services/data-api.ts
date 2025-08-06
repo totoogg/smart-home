@@ -1,119 +1,109 @@
+import {
+  Dashboards,
+  Data,
+  ToggleDevice,
+} from '../interfaces/types/models/types';
+import { Injectable, inject, signal } from '@angular/core';
+import { from, lastValueFrom, map, retry, switchMap, tap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
-import type { Card, Dashboards, Data, ToggleDevice } from './types';
-import { lastValueFrom, retry, tap } from 'rxjs';
 import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DataApi {
-  http = inject(HttpClient);
-  router = inject(Router);
-
-  private readonly dataUrl = 'dashboards';
-
   readonly dataDashboards = signal<Dashboards[]>([]);
   readonly dataTabs = signal<Data | null>(null);
 
   readonly currentTab = signal<string | null>(null);
 
-  async initializeDashboard() {
-    const dashboards = await this.getDashboards();
+  private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
 
-    if (dashboards.length > 0) {
-      await this.getTabById(dashboards[0].id);
-    } else {
-      void this.router.navigate(['/dashboard', null, null]);
+  private readonly dataUrl = 'dashboards';
+
+  async initializeDashboard(): Promise<void> {
+    const dashboards = await this.getDashboards(),
+      zero = 0;
+    if (dashboards.length > zero) {
+      await this.getTabById(dashboards[zero].id);
     }
-  }
 
-  private async getDashboards(): Promise<Dashboards[]> {
-    return lastValueFrom(
-      this.http.get<Dashboards[]>(this.dataUrl).pipe(
-        retry(2),
-        tap((data) => {
-          this.dataDashboards.set(data);
-        }),
-      ),
-    );
+    await this.router.navigate(['/dashboard', null, null]);
   }
 
   async getTabById(id: string): Promise<Data> {
+    const retryCount = 2,
+      zero = 0;
+
     return lastValueFrom(
       this.http.get<Data>(`${this.dataUrl}/${id}`).pipe(
-        retry(2),
-        tap((data) => {
+        retry(retryCount),
+        switchMap((data) => {
           this.dataTabs.set(data);
-          this.updateTab(data.tabs[0].id);
-          void this.router.navigate(['/dashboard', id, data.tabs[0].id]);
+          this.updateTab(data.tabs[zero].id);
+          return from(
+            this.router.navigate(['/dashboard', id, data.tabs[zero].id]),
+          ).pipe(map(() => data));
         }),
       ),
     );
   }
 
-  updateTab(tabId: string) {
+  updateTab(tabId: string): void {
     this.currentTab.set(tabId);
   }
 
-  updateData(cardId: string, toggle: ToggleDevice) {
+  updateData(cardId: string, toggle: ToggleDevice): void {
     if (!cardId && typeof toggle.state !== 'boolean') return;
 
     this.dataTabs.update((current) => {
-      const copy = structuredClone(current);
+      const copy = structuredClone(current),
+        copyCard = copy?.tabs
+          .find((element) => element.id === this.currentTab())
+          ?.cards.find((element) => element.id === cardId)
+          ?.items.find((element) => element.label === toggle.label);
 
-      const cards = copy?.tabs.find(
-        (element) => element.id === this.currentTab(),
-      )?.cards;
-
-      const card = cards?.find((element) => element.id === cardId);
-
-      const action = this.changeToggle(toggle, card);
-
-      return action ? copy : current;
-    });
-  }
-
-  private changeToggle(toggle: ToggleDevice, card: Card | undefined) {
-    const item = card?.items.find((element) => element.label === toggle.label);
-
-    if (
-      typeof item?.state === 'boolean' &&
-      !this.checkSameValue(item.state, toggle.state)
-    ) {
-      item.state = toggle.state!;
-      return true;
-    }
-    return false;
-  }
-
-  private checkSameValue(value1: boolean, value2: boolean | null) {
-    return value1 === value2;
-  }
-
-  updateGroup(cardId: string, toggle: boolean) {
-    if (!cardId) return;
-
-    this.dataTabs.update((current) => {
-      const copy = structuredClone(current);
-
-      const cards = copy?.tabs.find(
-        (element) => element.id === this.currentTab(),
-      )?.cards;
-
-      const card = cards?.find((element) => element.id === cardId);
-
-      this.changeGroup(toggle, card);
+      if (
+        typeof copyCard?.state === 'boolean' &&
+        copyCard.state !== toggle.state
+      ) {
+        copyCard.state = toggle.state;
+      }
 
       return copy;
     });
   }
 
-  private changeGroup(toggle: boolean, card: Card | undefined) {
-    const devices = card?.items.filter((item) => item.type !== 'sensor') ?? [];
+  updateGroup(cardId: string, toggle: boolean): void {
+    if (!cardId) return;
 
-    for (const element of devices) {
-      element.state = toggle;
-    }
+    this.dataTabs.update((current) => {
+      const copy = structuredClone(current),
+        copyCard = copy?.tabs
+          .find((element) => element.id === this.currentTab())
+          ?.cards.find((element) => element.id === cardId),
+        devices =
+          copyCard?.items.filter((item) => item.type !== 'sensor') ?? [];
+
+      for (const element of devices) {
+        element.state = toggle;
+      }
+
+      return copy;
+    });
+  }
+
+  private async getDashboards(): Promise<Dashboards[]> {
+    const retryCount = 2;
+
+    return lastValueFrom(
+      this.http.get<Dashboards[]>(this.dataUrl).pipe(
+        retry(retryCount),
+        tap((data) => {
+          this.dataDashboards.set(data);
+        }),
+      ),
+    );
   }
 }

@@ -1,6 +1,6 @@
 <div class="title-container" [class.active]="detected()">
   <h2 class="title">{{ card()?.title }}</h2>
-  @if (layout() === "singleDevice" && devices().length) {
+  @if (isSingleDevice()) {
     <mat-icon class="icon" (click)="singleDevice()">{{
       items()[0].icon
     }}</mat-icon>

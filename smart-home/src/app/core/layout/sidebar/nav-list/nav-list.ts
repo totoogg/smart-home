@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { DataApi } from '../../../services/data-api';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { PartialLinkActiveDirective } from '../../../../shared/directives/partial-link-active';
-import { filter, Subject, takeUntil } from 'rxjs';
+import { Subject, filter, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-nav-list',

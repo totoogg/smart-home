@@ -4,8 +4,8 @@ import { TestBed } from '@angular/core/testing';
 import { Loading } from './loading';
 
 describe('Loading', () => {
-  let component: Loading;
-  let fixture: ComponentFixture<Loading>;
+  let component: Loading,
+   fixture: ComponentFixture<Loading>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({

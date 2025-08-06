@@ -28,7 +28,11 @@ export type Value = {
   unit: string;
 };
 
-export type ToggleDevice = { label: string; state: boolean | null };
+export type ToggleDevice = { label: string; state: boolean | undefined };
+
+export type ToggleCardDevice = { id: string; devices: ToggleDevice };
+
+export type ToggleGroupDevice = { id: string; toggle: boolean };
 
 export type ProfileData = {
   fullName: string;

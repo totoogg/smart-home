@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Loading } from './loading';
 import type { ProfileData } from './types';
 import type { Observable } from 'rxjs';

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { Profile } from '../../../services/profile';
 import { Auth as AuthServes } from '../../../auth/services/auth';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { Profile } from '../../../services/profile';
 
 @Component({
   selector: 'app-auth',

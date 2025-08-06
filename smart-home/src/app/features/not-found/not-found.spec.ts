@@ -4,8 +4,8 @@ import { TestBed } from '@angular/core/testing';
 import { NotFound } from './not-found';
 
 describe('NotFound', () => {
-  let component: NotFound;
-  let fixture: ComponentFixture<NotFound>;
+  let component: NotFound,
+   fixture: ComponentFixture<NotFound>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({

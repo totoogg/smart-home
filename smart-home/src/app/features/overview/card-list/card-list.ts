@@ -1,11 +1,18 @@
 import {
+  Card as CardType,
+  Tab,
+  ToggleCardDevice,
+  ToggleGroupDevice,
+} from '../../../core/interfaces/types/models/types';
+import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  inject,
   input,
 } from '@angular/core';
-import type { Tab } from '../../../core/services/types';
 import { Card } from '../../../shared/components/card/card';
+import { DataApi } from '../../../core/services/data-api';
 
 @Component({
   selector: 'app-card-list',
@@ -15,27 +22,46 @@ import { Card } from '../../../shared/components/card/card';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardList {
+  dataApi = inject(DataApi);
   readonly tabs = input<Tab[] | undefined>([]);
   readonly currentTub = input<string | undefined>('');
 
-  readonly currentCards = computed(() => {
-    const currentTab = this.tabs()?.find((tab) => tab.id === this.currentTub());
+  readonly currentCards = computed(this.computeCurrentCards.bind(this));
+
+  toggleCardDevice(toggle: ToggleCardDevice): void {
+    this.dataApi.updateData(toggle.id, toggle.devices);
+  }
+
+  toggleGroupDevice(toggle: ToggleGroupDevice): void {
+    this.dataApi.updateGroup(toggle.id, toggle.toggle);
+  }
+
+  private computeCurrentCards(): CardType[][] {
+    const currentTab = this.tabs()?.find((tab) => tab.id === this.currentTub()),
+      divide = 3,
+      end = -1,
+      multiply = 2,
+      start = 0,
+      step = 1;
+
+    let perColumn = 0;
 
     if (!currentTab) return [[], [], []];
 
     if (currentTab.id === 'overview') {
       return [
-        currentTab.cards.slice(0, 1),
-        currentTab.cards.slice(1, -1),
-        currentTab.cards.slice(-1),
+        currentTab.cards.slice(perColumn, step),
+        currentTab.cards.slice(step, end),
+        currentTab.cards.slice(end),
       ];
     }
 
-    const perColumn = Math.ceil(currentTab.cards.length / 3);
+    perColumn = Math.ceil(currentTab.cards.length / divide);
+
     return [
-      currentTab.cards.slice(0, perColumn),
-      currentTab.cards.slice(perColumn, perColumn * 2),
-      currentTab.cards.slice(perColumn * 2),
+      currentTab.cards.slice(start, perColumn),
+      currentTab.cards.slice(perColumn, perColumn * multiply),
+      currentTab.cards.slice(perColumn * multiply),
     ];
-  });
+  }
 }
