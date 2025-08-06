@@ -1,15 +1,17 @@
+/* eslint-disable @typescript-eslint/class-methods-use-this */
+import type { AuthResponse } from '../../interfaces/types/models/auth-types';
 import { Injectable } from '@angular/core';
 import { USER_TOKEN } from '../../../shared/consts/local-storage';
-import type { AuthResponse } from './auth-types';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LocalStorage {
-  getToken() {
+  getToken(): AuthResponse | null {
     try {
-      const data = localStorage.getItem(USER_TOKEN);
-      return data ? { token: JSON.parse(data).token } : null;
+      const data = localStorage.getItem(USER_TOKEN) ?? '';
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+      return data ? JSON.parse(data) : null;
     } catch {
       return null;
     }

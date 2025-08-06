@@ -4,10 +4,14 @@ import { Injectable, computed, signal } from '@angular/core';
   providedIn: 'root',
 })
 export class Loading {
+  readonly isLoading$ = computed(this.computeIsLoading$.bind(this));
   private readonly isLoading = signal<boolean>(false);
-  readonly isLoading$ = computed(() => this.isLoading());
 
   setIsLoading(status: boolean): void {
     this.isLoading.set(status);
+  }
+
+  private computeIsLoading$(): boolean {
+    return this.isLoading();
   }
 }

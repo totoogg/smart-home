@@ -12,7 +12,7 @@ import { Router } from '@angular/router';
 export class NotFound {
   private readonly router = inject(Router);
 
-  toHome() {
-    void this.router.navigate(['/']);
+  async toHome(): Promise<void> {
+    await this.router.navigate(['/']);
   }
 }

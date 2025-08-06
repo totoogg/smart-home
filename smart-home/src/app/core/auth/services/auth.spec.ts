@@ -1,9 +1,8 @@
+import { Auth } from './auth';
 import { TestBed } from '@angular/core/testing';
 
-import { Auth } from './auth';
-
 describe('Auth', () => {
-  let service: Auth;
+  let service: Auth = TestBed.createComponent(Auth).componentInstance;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

@@ -50,6 +50,6 @@ export class Overview {
   }
 
   private computeActiveTabId(): string {
-    return String(this.params()?.tabId ?? '');
+    return this.params()?.tabId ?? '';
   }
 }

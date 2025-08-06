@@ -1,9 +1,8 @@
+import { Loading } from './loading';
 import { TestBed } from '@angular/core/testing';
 
-import { Loading } from './loading';
-
 describe('Loading', () => {
-  let service: Loading;
+  let service: Loading = TestBed.createComponent(Loading).componentInstance;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

@@ -1,10 +1,15 @@
-import type { OnDestroy, OnInit } from '@angular/core';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
-import { DataApi } from '../../../services/data-api';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnDestroy,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
-import { PartialLinkActiveDirective } from '../../../../shared/directives/partial-link-active';
 import { Subject, filter, takeUntil } from 'rxjs';
+import { DataApi } from '../../../services/data-api';
+import { MatIconModule } from '@angular/material/icon';
+import { PartialLinkActiveDirective } from '../../../../shared/directives/partial-link-active';
 
 @Component({
   selector: 'app-nav-list',
@@ -20,30 +25,37 @@ export class NavList implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
 
   constructor() {
-    void this.data.initializeDashboard();
+    this.data.initializeDashboard().catch(() => {
+      this.data.currentTab.set(null);
+    });
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.router.events
       .pipe(
         filter((event) => event instanceof NavigationEnd),
         takeUntil(this.destroy$),
       )
       .subscribe((event) => {
-        this.updateActiveState(event.url);
+        this.updateActiveState(event.url).catch(() => {
+          this.data.currentTab.set(null);
+        });
       });
   }
 
-  private updateActiveState(url: string): void {
-    const dashboard = Number(url.split('/').at(-1));
-
-    if (dashboard) {
-      void this.data.getTabById(this.data.dataDashboards()[dashboard - 1].id);
-    }
-  }
-
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  private async updateActiveState(url: string): Promise<void> {
+    const arrayIndex = 1,
+      dashboard = Number(url.split('/').at(-arrayIndex));
+
+    if (dashboard) {
+      await this.data.getTabById(
+        this.data.dataDashboards()[dashboard - arrayIndex].id,
+      );
+    }
   }
 }

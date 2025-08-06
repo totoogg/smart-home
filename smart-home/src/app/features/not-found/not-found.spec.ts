@@ -1,11 +1,9 @@
-import type { ComponentFixture } from '@angular/core/testing';
-import { TestBed } from '@angular/core/testing';
-
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NotFound } from './not-found';
 
 describe('NotFound', () => {
-  let component: NotFound,
-   fixture: ComponentFixture<NotFound>;
+  let component: NotFound = TestBed.createComponent(NotFound).componentInstance,
+    fixture: ComponentFixture<NotFound> = TestBed.createComponent(NotFound);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({

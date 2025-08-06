@@ -1,16 +1,29 @@
-import { HttpClient } from '@angular/common/http';
+import type {
+  AuthResponse,
+  AuthTypes,
+} from '../../interfaces/types/models/auth-types';
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { type Observable, lastValueFrom, tap } from 'rxjs';
-import type { AuthResponse, AuthTypes } from './auth-types';
-import { LocalStorage } from './local-storage';
-import { Router } from '@angular/router';
+import {
+  type Observable,
+  from,
+  lastValueFrom,
+  map,
+  switchMap,
+  tap,
+} from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 import { Loading } from '../../services/loading';
+import { LocalStorage } from './local-storage';
 import { Profile } from '../../services/profile';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Auth {
+  readonly token$ = computed(this.computeToken$.bind(this));
+  readonly error$ = computed(this.computeError$.bind(this));
+
   private readonly http = inject(HttpClient);
   private readonly local = inject(LocalStorage);
   private readonly router = inject(Router);
@@ -20,10 +33,8 @@ export class Auth {
   private readonly dataUrl = 'user/login';
 
   private readonly token = signal<AuthResponse | null>(null);
-  readonly token$ = computed(() => this.token()?.token);
 
   private readonly error = signal<number | null>(null);
-  readonly error$ = computed(() => this.error());
 
   setErrorStatus(status: number | null): void {
     this.error.set(status);
@@ -36,14 +47,20 @@ export class Auth {
         this.setErrorStatus(null);
         this.token.set(data);
         this.local.saveToken(data);
-        void this.router.navigate(['/dashboard', '1', '1']);
-        this.loading.setIsLoading(false);
-        void lastValueFrom(this.profile.getProfile());
       }),
+      switchMap((data) =>
+        from(this.router.navigate(['/dashboard', '1', '1'])).pipe(
+          map(() => data),
+        ),
+      ),
+      tap(() => {
+        this.loading.setIsLoading(false);
+      }),
+      switchMap((data) => this.profile.getProfile().pipe(map(() => data))),
     );
   }
 
-  async logOut() {
+  async logOut(): Promise<void> {
     this.local.destroyToken();
     this.token.set(null);
     await this.router.navigate(['/login']);
@@ -55,12 +72,16 @@ export class Auth {
 
     if (token) {
       this.token.set(token);
-      try {
-        await this.router.navigate(['/dashboard', '1', '1']);
-        await lastValueFrom(this.profile.getProfile());
-      } catch (error) {
-        console.error('Navigation error:', error);
-      }
+      await this.router.navigate(['/dashboard', '1', '1']);
+      await lastValueFrom(this.profile.getProfile());
     }
+  }
+
+  private computeToken$(): string {
+    return this.token()?.token ?? '';
+  }
+
+  private computeError$(): number | null {
+    return this.error();
   }
 }

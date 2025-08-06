@@ -1,14 +1,14 @@
-import { inject } from '@angular/core';
 import { type CanActivateFn, Router } from '@angular/router';
 import { Auth } from '../services/auth';
 import { Loading } from '../../services/loading';
+import { inject } from '@angular/core';
 
 export const authGuard: CanActivateFn = () => {
-  const token = inject(Auth).token$(),
-   router = inject(Router),
-   loading = inject(Loading);
+  const loading = inject(Loading),
+    router = inject(Router),
+    token = inject(Auth);
 
-  if (token) {
+  if (token.token$() !== '') {
     return true;
   }
 

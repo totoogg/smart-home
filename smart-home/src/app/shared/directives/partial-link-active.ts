@@ -1,10 +1,15 @@
-import type { OnDestroy, OnInit } from '@angular/core';
-import { ElementRef, Renderer2, input } from '@angular/core';
-import { Directive, inject } from '@angular/core';
-import { Router } from '@angular/router';
-import { NavigationEnd } from '@angular/router';
-import { Subject } from 'rxjs';
+import {
+  Directive,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  Renderer2,
+  inject,
+  input,
+} from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
 import { filter, takeUntil } from 'rxjs/operators';
+import { Subject } from 'rxjs';
 
 @Directive({
   selector: '[appPartialLinkActive]',
@@ -18,7 +23,7 @@ export class PartialLinkActiveDirective implements OnInit, OnDestroy {
 
   private readonly destroy$ = new Subject<void>();
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.router.events
       .pipe(
         filter((event) => event instanceof NavigationEnd),
@@ -29,6 +34,11 @@ export class PartialLinkActiveDirective implements OnInit, OnDestroy {
       });
   }
 
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
   private updateActiveState(url: string): void {
     const isActive = url.startsWith(this.basePath());
 
@@ -37,10 +47,5 @@ export class PartialLinkActiveDirective implements OnInit, OnDestroy {
     } else {
       this.renderer.removeClass(this.element.nativeElement, 'active');
     }
-  }
-
-  ngOnDestroy() {
-    this.destroy$.next();
-    this.destroy$.complete();
   }
 }
