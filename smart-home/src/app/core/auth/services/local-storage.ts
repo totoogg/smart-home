@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/class-methods-use-this */
 import type { AuthResponse } from '../../interfaces/types/models/auth-types';
 import { Injectable } from '@angular/core';
 import { USER_TOKEN } from '../../../shared/consts/local-storage';
@@ -9,9 +8,10 @@ import { USER_TOKEN } from '../../../shared/consts/local-storage';
 export class LocalStorage {
   getToken(): AuthResponse | null {
     try {
-      const data = localStorage.getItem(USER_TOKEN) ?? '';
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-      return data ? JSON.parse(data) : null;
+      const data = localStorage.getItem(USER_TOKEN) ?? '',
+        parsed: unknown = JSON.parse(data);
+
+      return this.isAuthResponse(parsed) ? parsed : null;
     } catch {
       return null;
     }
@@ -23,5 +23,14 @@ export class LocalStorage {
 
   destroyToken(): void {
     localStorage.removeItem(USER_TOKEN);
+  }
+
+  private isAuthResponse(data: unknown): data is AuthResponse {
+    return (
+      data !== null &&
+      typeof data === 'object' &&
+      'token' in data &&
+      typeof (data as { token: unknown }).token === 'string'
+    );
   }
 }

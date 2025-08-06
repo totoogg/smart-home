@@ -93,6 +93,39 @@ export default tsEslint.config(
       "@typescript-eslint/prefer-readonly-parameter-types": "off",
       "@typescript-eslint/consistent-type-imports": "off",
       "@typescript-eslint/max-params": ["error", { max: 3 }],
+      "@typescript-eslint/class-methods-use-this": [
+        "error",
+        {
+          ignoreClassesThatImplementAnInterface: true,
+          ignoreOverrideMethods: true,
+          exceptMethods: [
+            "ngOnInit",
+            "ngOnDestroy",
+            "saveToken",
+            "getToken",
+            "removeToken",
+            "destroyToken",
+            "isAuthResponse",
+          ],
+        },
+      ],
+      "@typescript-eslint/naming-convention": [
+        "error",
+        {
+          selector: "property",
+          format: null,
+          filter: {
+            regex: "^(host|ngOnInit|ngAfterViewInit)$",
+            match: false,
+          },
+        },
+      ],
+      "@typescript-eslint/unbound-method": [
+        "error",
+        {
+          ignoreStatic: true,
+        },
+      ],
     },
   },
   {
