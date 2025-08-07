@@ -6,10 +6,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import type {
-  Item,
-  ToggleDevice,
-} from '../../../core/interfaces/types/models/types';
+import type { Item, ToggleDevice } from '../../../core/types/types';
 import { HighlightingCard } from '../../directives/highlighting-card';
 import { MatIcon } from '@angular/material/icon';
 import { Toggle } from '../toggle/toggle';

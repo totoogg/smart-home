@@ -1,8 +1,4 @@
-import {
-  Dashboards,
-  Data,
-  ToggleDevice,
-} from '../interfaces/types/models/types';
+import { Dashboards, Data, ToggleDevice } from '../types/types';
 import { Injectable, inject, signal } from '@angular/core';
 import { from, lastValueFrom, map, retry, switchMap, tap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';

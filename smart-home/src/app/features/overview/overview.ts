@@ -10,7 +10,7 @@ import { CardList } from './card-list/card-list';
 import { DataApi } from '../../core/services/data-api';
 import { Header } from './header/header';
 import { Layout } from '../../core/layout/layout';
-import { Tab } from '../../core/interfaces/types/models/types';
+import { Tab } from '../../core/types/types';
 import { map } from 'rxjs';
 
 @Component({

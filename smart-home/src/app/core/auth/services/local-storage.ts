@@ -1,4 +1,4 @@
-import type { AuthResponse } from '../../interfaces/types/models/auth-types';
+import type { AuthResponse } from '../../types/auth-types';
 import { Injectable } from '@angular/core';
 import { USER_TOKEN } from '../../../shared/consts/local-storage';
 

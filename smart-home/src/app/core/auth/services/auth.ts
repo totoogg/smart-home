@@ -1,7 +1,4 @@
-import type {
-  AuthResponse,
-  AuthTypes,
-} from '../../interfaces/types/models/auth-types';
+import type { AuthResponse, AuthTypes } from '../../types/auth-types';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import {
   type Observable,

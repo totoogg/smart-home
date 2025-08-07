@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 import { DataApi } from '../../../core/services/data-api';
-import type { Tab } from '../../../core/interfaces/types/models/types';
+import type { Tab } from '../../../core/types/types';
 
 @Component({
   selector: 'app-header',

@@ -10,7 +10,7 @@
   }
 </div>
 
-@if (layout() === "singleDevice" && devices().length) {
+@if (isSingleDevice()) {
   <h2 [class]="layout()">
     {{ detected() ? "On" : "Off" }}
   </h2>

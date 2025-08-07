@@ -3,7 +3,7 @@ import {
   Tab,
   ToggleCardDevice,
   ToggleGroupDevice,
-} from '../../../core/interfaces/types/models/types';
+} from '../../../core/types/types';
 import {
   ChangeDetectionStrategy,
   Component,
