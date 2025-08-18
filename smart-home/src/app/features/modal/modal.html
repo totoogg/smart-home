@@ -1,0 +1,12 @@
+@if (modal.showModal()) {
+  <div class="modal" (click)="close($event)">
+    <div class="content">
+      @if (modal.showModal() === "addDashboard") {
+        <app-add-dashboard
+          [icons]="dashboard.icons"
+          (handleSubmit)="dashboard.createDashboard($event)"
+        />
+      }
+    </div>
+  </div>
+}

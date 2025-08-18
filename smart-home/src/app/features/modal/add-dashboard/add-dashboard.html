@@ -1,0 +1,107 @@
+<div class="title">
+  <app-close />
+  <p>Add Dashboard</p>
+</div>
+
+<form class="form" [formGroup]="dashboard" (ngSubmit)="onSubmit()">
+  <div class="field">
+    <div class="content">
+      <label for="id">ID</label
+      ><input
+        class="input"
+        required
+        formControlName="id"
+        placeholder="ID"
+        type="text"
+        id="id"
+      />
+    </div>
+    <div class="error">
+      @if (
+        dashboard.controls["id"].errors?.["minlength"] &&
+        dashboard.controls.id.touched
+      ) {
+        <p>The id is too short</p>
+      }
+      @if (
+        dashboard.controls["id"].errors?.["maxlength"] &&
+        dashboard.controls.id.touched
+      ) {
+        <p>The id is too long</p>
+      }
+      @if (
+        dashboard.controls["id"].value?.length === 0 &&
+        dashboard.controls.id.touched
+      ) {
+        <p>Please enter a id</p>
+      }
+    </div>
+  </div>
+  <div class="field">
+    <div class="content">
+      <label for="title">Title</label
+      ><input
+        required
+        formControlName="title"
+        class="input"
+        placeholder="Title"
+        type="text"
+        id="title"
+      />
+    </div>
+    <div class="error">
+      @if (
+        dashboard.controls["title"].errors?.["minlength"] &&
+        dashboard.controls.title.touched
+      ) {
+        <p>The title is too short</p>
+      }
+      @if (
+        dashboard.controls["title"].errors?.["maxlength"] &&
+        dashboard.controls.title.touched
+      ) {
+        <p>The title is too long</p>
+      }
+      @if (
+        dashboard.controls["title"].value?.length === 0 &&
+        dashboard.controls.title.touched
+      ) {
+        <p>Please enter a title</p>
+      }
+    </div>
+  </div>
+  <div class="content">
+    <label for="select">Icon</label
+    ><select
+      class="input"
+      name="select"
+      id="select"
+      #selectIcon
+      formControlName="icon"
+    >
+      <option value="" defaultSelected>Please select icon</option>
+      @for (item of icons(); track item.name) {
+        <option [value]="item.icon">
+          {{ item.name }}
+        </option>
+      }
+    </select>
+    <div [class]="['error', 'select']">
+      @if (
+        dashboard.controls["icon"].value?.length === 0 &&
+        dashboard.controls.icon.touched
+      ) {
+        <p>Please select icon</p>
+      } @else {}
+      <mat-icon class="icon">{{ selectIcon.value }}</mat-icon>
+    </div>
+  </div>
+  <button
+    class="button"
+    [disabled]="!dashboard.valid"
+    type="button"
+    (click)="onSubmit()"
+  >
+    Create
+  </button>
+</form>

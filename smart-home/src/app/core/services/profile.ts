@@ -1,8 +1,8 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { Loading } from './loading';
 import { ProfileData } from '../types/types';
+import { Loading } from './loading';
 
 @Injectable({
   providedIn: 'root',

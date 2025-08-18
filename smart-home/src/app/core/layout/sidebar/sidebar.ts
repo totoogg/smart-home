@@ -16,6 +16,7 @@ import { NavList } from './nav-list/nav-list';
 import { Title } from '../../../shared/components/title/title';
 import { map } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { AddDashboard } from './add-dashboard/add-dashboard';
 
 @Component({
   selector: 'app-sidebar',
@@ -27,6 +28,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
     MatDividerModule,
     NavList,
     Auth,
+    AddDashboard,
   ],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',

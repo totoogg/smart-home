@@ -1,0 +1,48 @@
+:host {
+  margin-left: 10px;
+  margin-right: 10px;
+  display: flex;
+  width: calc(100% - 20px);
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+
+  .content {
+    cursor: pointer;
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--color500);
+    padding: 10px;
+    border-radius: 10px;
+    line-height: 2;
+    transition: all 0.3s ease-in;
+
+    &:hover {
+      background-color: var(--color100);
+      color: var(--color50);
+    }
+  }
+
+  .active {
+    color: var(--color50);
+    background-color: var(--color100);
+  }
+
+  .icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    height: 1px;
+    width: 150%;
+    background-color: var(--color500);
+    left: -20%;
+    top: -20px;
+  }
+}

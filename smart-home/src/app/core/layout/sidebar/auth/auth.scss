@@ -1,5 +1,4 @@
 :host {
-  position: relative;
   padding: 10px;
   padding-right: 0;
   font-size: 2.5rem;
@@ -12,24 +11,14 @@
   line-height: 2;
 
   .icon {
-    width: 100px;
-    height: 100px;
+    width: 70px;
+    height: 70px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 5rem;
     border-radius: 50%;
     background-color: var(--color700);
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    height: 1px;
-    width: 150%;
-    background-color: var(--color500);
-    left: -20%;
-    top: -20px;
   }
 
   .button {

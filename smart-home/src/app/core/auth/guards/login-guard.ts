@@ -4,9 +4,9 @@ import { inject } from '@angular/core';
 
 export const loginGuard: CanActivateFn = () => {
   const router = inject(Router),
-    token = inject(Auth).token$();
+    token = inject(Auth);
 
-  if (!token) {
+  if (!token.token$()) {
     return true;
   }
 
