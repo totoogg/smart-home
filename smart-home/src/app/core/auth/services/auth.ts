@@ -72,6 +72,8 @@ export class Auth {
       await this.router.navigate(['/dashboard', '1', '1']);
       await lastValueFrom(this.profile.getProfile());
     }
+
+    this.loading.setIsLoading(false);
   }
 
   private computeToken$(): string {
