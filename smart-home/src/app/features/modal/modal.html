@@ -4,7 +4,15 @@
       @if (modal.showModal() === "addDashboard") {
         <app-add-dashboard
           [icons]="dashboard.icons"
+          (close)="modal.close()"
           (handleSubmit)="dashboard.createDashboard($event)"
+        />
+      }
+      @if (modal.showModal() === "deleteDashboard") {
+        <app-delete-dashboard
+          [id]="data.currentDashboard()"
+          (handleDelete)="dashboard.deleteDashboard()"
+          (close)="modal.close()"
         />
       }
     </div>

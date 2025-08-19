@@ -19,8 +19,9 @@ import { ModalDashboard } from '../../../core/types/modal';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddDashboard {
-  icons = input<{ icon: string; name: string }[]>([]);
+  readonly icons = input<{ icon: string; name: string }[]>([]);
   readonly handleSubmit = output<ModalDashboard>();
+  readonly close = output();
 
   readonly formBuilder = inject(FormBuilder);
 

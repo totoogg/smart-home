@@ -1,0 +1,52 @@
+:host {
+  background-color: var(--color900);
+  max-width: 80%;
+  width: 100%;
+  padding: 20px;
+  color: var(--color300);
+  font-size: 3rem;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: default;
+  overflow: hidden;
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: relative;
+
+    &::after {
+      position: absolute;
+      bottom: -10%;
+      left: -20%;
+      content: "";
+      width: 150%;
+      height: 2px;
+      background-color: var(--color500);
+    }
+  }
+
+  .content {
+    margin-left: auto;
+    display: flex;
+    gap: 20px;
+
+    .button {
+      border: 2px solid var(--color300);
+      background: none;
+      color: var(--color300);
+      padding: 10px;
+      font-size: 3rem;
+      border-radius: 20px;
+      outline: none;
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--color50);
+      }
+    }
+  }
+}

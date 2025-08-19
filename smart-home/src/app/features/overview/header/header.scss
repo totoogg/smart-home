@@ -2,12 +2,37 @@
   width: 100%;
   font-size: 2.5rem;
   color: var(--color300);
+  position: relative;
+
+  .control {
+    top: 0;
+    right: 0;
+    z-index: 2;
+    position: absolute;
+    width: 100px;
+    height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+    .icon {
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-size: 4rem;
+
+      &:hover {
+        color: var(--color50);
+      }
+    }
+  }
 }
 
 :host ::ng-deep {
   .mat-mdc-tab-label-container {
     background-color: var(--color900);
     border-bottom: none;
+    padding-right: 100px;
 
     @media (max-width: 840px) {
       padding-left: 70px;

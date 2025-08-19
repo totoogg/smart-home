@@ -4,10 +4,14 @@ import { Injectable, signal } from '@angular/core';
   providedIn: 'root',
 })
 export class Modal {
-  showModal = signal<string>('');
+  readonly showModal = signal<string>('');
 
   showAddDashboard() {
     this.showModal.set('addDashboard');
+  }
+
+  deleteDashboard() {
+    this.showModal.set('deleteDashboard');
   }
 
   close() {

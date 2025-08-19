@@ -96,10 +96,18 @@
     padding: 10px;
     margin-left: auto;
 
+    &:hover {
+      border-color: var(--color50);
+    }
+
     &:disabled {
       cursor: default;
       border: 2px solid var(--color600);
       color: var(--color600);
+
+      &:hover {
+        border-color: var(--color600);
+      }
     }
   }
 }

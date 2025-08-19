@@ -12,6 +12,7 @@ export class DataApi {
   readonly dataTabs = signal<Data | null>(null);
 
   readonly currentTab = signal<string | null>(null);
+  readonly currentDashboard = signal<string | null>(null);
 
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
@@ -31,6 +32,8 @@ export class DataApi {
   async getTabById(id: string): Promise<Data> {
     const retryCount = 2,
       zero = 0;
+
+    this.currentDashboard.set(id);
 
     return lastValueFrom(
       this.http.get<Data>(`${this.dataUrl}/${id}`).pipe(

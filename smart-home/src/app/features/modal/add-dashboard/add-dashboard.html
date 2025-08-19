@@ -1,5 +1,5 @@
 <div class="title">
-  <app-close />
+  <app-close (click)="close.emit()" />
   <p>Add Dashboard</p>
 </div>
 
@@ -73,10 +73,10 @@
   <div class="content">
     <label for="select">Icon</label
     ><select
+      #selectIcon
       class="input"
       name="select"
       id="select"
-      #selectIcon
       formControlName="icon"
     >
       <option value="" defaultSelected>Please select icon</option>
@@ -98,8 +98,8 @@
   </div>
   <button
     class="button"
-    [disabled]="!dashboard.valid"
     type="button"
+    [disabled]="!dashboard.valid"
     (click)="onSubmit()"
   >
     Create

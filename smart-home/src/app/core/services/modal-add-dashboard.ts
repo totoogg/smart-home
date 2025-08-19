@@ -21,4 +21,8 @@ export class ModalAddDashboard {
   createDashboard(data: ModalDashboard) {
     console.log(data);
   }
+
+  deleteDashboard() {
+    console.log('delete');
+  }
 }
