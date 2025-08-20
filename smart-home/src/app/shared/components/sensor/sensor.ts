@@ -5,7 +5,7 @@ import {
   input,
 } from '@angular/core';
 import { FormatSensorPipe } from '../../pipes/format-sensor-pipe';
-import type { Item } from '../../../core/interfaces/types/models/types';
+import { Item } from '../../../core/types/types';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
