@@ -1,6 +1,6 @@
 <div class="title">
   <app-close />
-  <p>Delete {{ id() | uppercase }} Dashboard</p>
+  <p>Delete {{ id() }} Dashboard</p>
 </div>
 <p>Are you sure?</p>
 <div class="content">
@@ -11,5 +11,7 @@
   >
     Ok
   </button>
-  <button type="button" class="button" (click)="close.emit()">Cancel</button>
+  <button type="button" class="button" (click)="handleClose.emit()">
+    Cancel
+  </button>
 </div>

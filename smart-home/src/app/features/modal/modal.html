@@ -4,15 +4,26 @@
       @if (modal.showModal() === "addDashboard") {
         <app-add-dashboard
           [icons]="dashboard.icons"
-          (close)="modal.close()"
+          (handleClose)="modal.close()"
           (handleSubmit)="dashboard.createDashboard($event)"
         />
       }
       @if (modal.showModal() === "deleteDashboard") {
         <app-delete-dashboard
-          [id]="data.currentDashboard()"
+          [id]="data.currentDashboardTitle()"
           (handleDelete)="dashboard.deleteDashboard()"
-          (close)="modal.close()"
+          (handleClose)="modal.close()"
+        />
+      }
+      @if (
+        modal.showModal() === "renameDashboard" ||
+        modal.showModal() === "renameTab"
+      ) {
+        <app-rename
+          [component]="renameComponent() === 'renameDashboard'"
+          [title]="renameComponent()"
+          (handleRename)="rename($event ?? '')"
+          (handleClose)="modal.close()"
         />
       }
     </div>

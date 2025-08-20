@@ -1,0 +1,27 @@
+<div class="title">
+  <app-close />
+  <p>
+    Rename {{ title() }}
+    {{ component() ? "Dashboard" : "Tag" }}
+  </p>
+</div>
+<input
+  #name
+  required
+  type="text"
+  class="input"
+  [defaultValue]="title()"
+  [placeholder]="title()"
+/>
+<div class="content">
+  <button
+    type="button"
+    [class]="['button', 'ok']"
+    (click)="handleRename.emit(name.value)"
+  >
+    Save
+  </button>
+  <button type="button" class="button" (click)="handleClose.emit()">
+    Cancel
+  </button>
+</div>

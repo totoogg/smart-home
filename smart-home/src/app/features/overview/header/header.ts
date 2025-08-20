@@ -13,6 +13,7 @@ import { DataApi } from '../../../core/services/data-api';
 import { MatIconModule } from '@angular/material/icon';
 import type { Tab } from '../../../core/types/types';
 import { Modal } from '../../../core/services/modal';
+import { Edit } from '../../../core/services/edit';
 
 @Component({
   selector: 'app-header',
@@ -25,6 +26,7 @@ import { Modal } from '../../../core/services/modal';
 export class Header {
   dataApi = inject(DataApi);
   modal = inject(Modal);
+  edit = inject(Edit);
   readonly tabs = input.required<Tab[]>();
   readonly handleTabClick = output<string>();
 
@@ -52,12 +54,20 @@ export class Header {
     if (tabs.length > event.index) {
       const tab = tabs[event.index];
       this.handleTabClick.emit(tab.id);
-      this.dataApi.updateTab(tab.id);
+      this.dataApi.updateTab(tab.id, tab.title);
     }
   }
 
-  delete() {
+  deleteCurrentDashboard() {
     this.modal.deleteDashboard();
+  }
+
+  editMode(data: boolean) {
+    if (data) {
+      this.edit.openEditMode();
+    } else {
+      this.edit.closeEditMode();
+    }
   }
 
   private computeTabIds(): string[] {

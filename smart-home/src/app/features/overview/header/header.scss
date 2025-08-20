@@ -26,6 +26,75 @@
       }
     }
   }
+
+  .header {
+    --color900: var(--color100);
+  }
+
+  .dashboard {
+    background-color: var(--color100);
+    padding: 10px;
+    font-size: 3rem;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    align-items: center;
+
+    .dashboard-edit {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-edit {
+      display: flex;
+      gap: 10px;
+
+      .button {
+        border: 2px solid var(--color300);
+        background: none;
+        color: var(--color300);
+        padding: 10px;
+        font-size: 1.5rem;
+        border-radius: 20px;
+        outline: none;
+        cursor: pointer;
+
+        &:hover {
+          border-color: var(--color50);
+        }
+      }
+    }
+  }
+
+  .dashboard-icon {
+    font-size: 3rem;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    color: var(--color1000);
+  }
+
+  .deactivate-icon {
+    font-size: 3rem;
+    width: 30px;
+    height: 30px;
+    cursor: default;
+    color: var(--color500);
+  }
+
+  .edit-tab-block {
+    display: flex;
+    width: 100%;
+    gap: 20px;
+    align-items: center;
+
+    .edit-tab {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+  }
 }
 
 :host ::ng-deep {

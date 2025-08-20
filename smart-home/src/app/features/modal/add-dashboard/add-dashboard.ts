@@ -21,7 +21,7 @@ import { ModalDashboard } from '../../../core/types/modal';
 export class AddDashboard {
   readonly icons = input<{ icon: string; name: string }[]>([]);
   readonly handleSubmit = output<ModalDashboard>();
-  readonly close = output();
+  readonly handleClose = output();
 
   readonly formBuilder = inject(FormBuilder);
 

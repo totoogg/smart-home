@@ -14,6 +14,14 @@ export class Modal {
     this.showModal.set('deleteDashboard');
   }
 
+  renameDashboard() {
+    this.showModal.set('renameDashboard');
+  }
+
+  renameTab() {
+    this.showModal.set('renameTab');
+  }
+
   close() {
     this.showModal.set('');
   }

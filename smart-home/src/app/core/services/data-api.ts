@@ -12,7 +12,9 @@ export class DataApi {
   readonly dataTabs = signal<Data | null>(null);
 
   readonly currentTab = signal<string | null>(null);
-  readonly currentDashboard = signal<string | null>(null);
+  readonly currentTabTitle = signal<string | null>(null);
+  readonly currentDashboardId = signal<string | null>(null);
+  readonly currentDashboardTitle = signal<string | null>(null);
 
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
@@ -23,6 +25,7 @@ export class DataApi {
     const dashboards = await this.getDashboards(),
       zero = 0;
     if (dashboards.length > zero) {
+      this.currentDashboardTitle.set(dashboards[zero].title);
       await this.getTabById(dashboards[zero].id);
     }
 
@@ -33,14 +36,14 @@ export class DataApi {
     const retryCount = 2,
       zero = 0;
 
-    this.currentDashboard.set(id);
+    this.currentDashboardId.set(id);
 
     return lastValueFrom(
       this.http.get<Data>(`${this.dataUrl}/${id}`).pipe(
         retry(retryCount),
         switchMap((data) => {
           this.dataTabs.set(data);
-          this.updateTab(data.tabs[zero].id);
+          this.updateTab(data.tabs[zero].id, data.tabs[zero].title);
           return from(
             this.router.navigate(['/dashboard', id, data.tabs[zero].id]),
           ).pipe(map(() => data));
@@ -49,8 +52,9 @@ export class DataApi {
     );
   }
 
-  updateTab(tabId: string): void {
+  updateTab(tabId: string, title: string): void {
     this.currentTab.set(tabId);
+    this.currentTabTitle.set(title);
   }
 
   updateData(cardId: string, toggle: ToggleDevice): void {
