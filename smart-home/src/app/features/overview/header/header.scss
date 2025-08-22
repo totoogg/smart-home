@@ -2,12 +2,14 @@
   width: 100%;
   font-size: 2.5rem;
   color: var(--color300);
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 2;
 
   .control {
     top: 0;
     right: 0;
-    z-index: 2;
+    z-index: 3;
     position: absolute;
     width: 100px;
     height: 74px;
@@ -28,15 +30,24 @@
   }
 
   .header {
-    --color900: var(--color100);
+    --color900: var(--color1300);
+    position: relative;
+
+    .add {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
   }
 
   .dashboard {
-    background-color: var(--color100);
-    padding: 10px;
+    background-color: var(--color1300);
+    padding: 20px;
+    padding-left: 80px;
     font-size: 3rem;
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     flex-wrap: wrap;
     align-items: center;
 
@@ -103,7 +114,7 @@
     border-bottom: none;
     padding-right: 100px;
 
-    @media (max-width: 840px) {
+    @media (max-width: 900px) {
       padding-left: 70px;
     }
   }

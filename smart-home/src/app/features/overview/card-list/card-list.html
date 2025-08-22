@@ -1,11 +1,15 @@
-@for (items of currentCards(); track $index) {
-  <div class="col">
-    @for (item of items; track item.id) {
-      <app-card
-        [card]="item"
-        (toggleCardDevice)="toggleCardDevice($event)"
-        (toggleGroupDevice)="toggleGroupDevice($event)"
-      />
-    }
-  </div>
+@for (item of currentCards(); track $index) {
+  <app-card
+    [index]="$index + 1"
+    [edit]="edit.editMode()"
+    [card]="item"
+    (toggleCardDevice)="toggleCardDevice($event)"
+    (toggleGroupDevice)="toggleGroupDevice($event)"
+  />
+}
+
+@if (edit.editMode()) {
+  <button class="add-card" type="button">
+    <mat-icon class="icon">add</mat-icon> ADD CARD
+  </button>
 }

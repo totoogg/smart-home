@@ -47,6 +47,7 @@ export default tsEslint.config(
           max: 30,
         },
       ],
+
       "no-plusplus": ["error", { allowForLoopAfterthoughts: true }],
       "@typescript-eslint/consistent-type-definitions": ["error", "type"],
       "@angular-eslint/component-class-suffix": "off",
@@ -134,6 +135,12 @@ export default tsEslint.config(
     rules: {
       "@angular-eslint/template/no-call-expression": "off",
       "@angular-eslint/template/i18n": "off",
+      "@angular-eslint/template/cyclomatic-complexity": [
+        "error",
+        {
+          maxComplexity: 10,
+        },
+      ],
     },
   },
   {

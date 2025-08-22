@@ -27,6 +27,8 @@ import { Toggle } from '../toggle/toggle';
 })
 export class Card {
   readonly card = input<CardType | undefined>();
+  readonly edit = input<boolean | undefined>();
+  readonly index = input<number | undefined>();
   readonly toggleCardDevice = output<ToggleCardDevice>();
   readonly toggleGroupDevice = output<ToggleGroupDevice>();
 

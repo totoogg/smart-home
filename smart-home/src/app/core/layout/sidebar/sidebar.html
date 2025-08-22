@@ -6,6 +6,17 @@
     [opened]="isDesktop() ? true : false"
   >
     <div class="block">
+      <button
+        class="sidebar-btn"
+        type="button"
+        matIconButton
+        extended
+        [class.desktop]="isDesktop()"
+        [disabled]="isDesktop()"
+        (click)="toggle()"
+      >
+        <mat-icon class="icon">menu_open</mat-icon>
+      </button>
       <app-title class="title" title="Smart Home UI" />
       <app-nav-list />
       <div class="auth">
@@ -21,10 +32,10 @@
 </mat-drawer-container>
 
 <button
-  class="sidebar-btn"
   type="button"
   matIconButton
   extended
+  [class]="['sidebar-btn', 'outside-btn']"
   [class.desktop]="isDesktop()"
   [disabled]="isDesktop()"
   (click)="toggle()"

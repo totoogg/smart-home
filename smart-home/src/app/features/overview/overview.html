@@ -2,5 +2,8 @@
   <div class="wrapper">
     <app-header [tabs]="tabs()" (handleTabClick)="handleTabSelected($event)" />
     <app-card-list [tabs]="tabs()" [currentTub]="activeTabId()" />
+    @if (edit.editMode()) {
+      <div class="edit"></div>
+    }
   </div>
 </app-layout>

@@ -39,7 +39,7 @@ export class Sidebar {
   readonly hidden = signal(false);
   readonly breakpointObserver = inject(BreakpointObserver);
   readonly isDesktop = toSignal(
-    this.breakpointObserver.observe('(min-width: 840px)').pipe(
+    this.breakpointObserver.observe('(min-width: 900px)').pipe(
       map((result) => {
         const size = result.matches;
         this.hidden.set(!size);

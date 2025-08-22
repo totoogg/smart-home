@@ -29,3 +29,13 @@
     }
   </div>
 }
+
+@if (edit()) {
+  <div class="edit">
+    <button type="button" class="button">EDIT</button>
+    <mat-icon class="icon">remove</mat-icon>
+    <div class="circus">{{ index() }}</div>
+    <mat-icon class="icon">add</mat-icon>
+    <mat-icon class="icon">more_vert</mat-icon>
+  </div>
+}

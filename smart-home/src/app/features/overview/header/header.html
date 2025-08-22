@@ -46,6 +46,15 @@
       </ng-template>
     </mat-tab>
   }
+  @if (edit.editMode()) {
+    <mat-tab
+      ><ng-template mat-tab-label
+        ><mat-icon class="icon" (click)="createNewTab($event)"
+          >add</mat-icon
+        ></ng-template
+      ></mat-tab
+    >
+  }
 </mat-tab-group>
 
 @if (!edit.editMode()) {

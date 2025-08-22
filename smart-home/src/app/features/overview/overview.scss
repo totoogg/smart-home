@@ -2,6 +2,10 @@
   width: 100%;
 
   .wrapper {
-    width: 100%;
+    width: calc(100% - 360px);
+  }
+
+  .edit {
+    height: 80px;
   }
 }

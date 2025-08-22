@@ -70,6 +70,11 @@ export class Header {
     }
   }
 
+  createNewTab(event: MouseEvent) {
+    event.stopPropagation();
+    console.log('create Tab');
+  }
+
   private computeTabIds(): string[] {
     return this.tabs().map((tab) => tab.id);
   }

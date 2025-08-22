@@ -12,6 +12,7 @@ import { Header } from './header/header';
 import { Layout } from '../../core/layout/layout';
 import { Tab } from '../../core/types/types';
 import { map } from 'rxjs';
+import { Edit } from '../../core/services/edit';
 
 @Component({
   selector: 'app-overview',
@@ -25,6 +26,7 @@ export class Overview {
   dataApi = inject(DataApi);
   router = inject(Router);
   activeRoute = inject(ActivatedRoute);
+  edit = inject(Edit);
 
   readonly params = toSignal(
     this.activeRoute.paramMap.pipe(
