@@ -6,23 +6,27 @@ import { Injectable, signal } from '@angular/core';
 export class Modal {
   readonly showModal = signal<string>('');
 
-  showAddDashboard() {
+  showAddDashboard(): void {
     this.showModal.set('addDashboard');
   }
 
-  deleteDashboard() {
+  deleteDashboard(): void {
     this.showModal.set('deleteDashboard');
   }
 
-  renameDashboard() {
+  renameDashboard(): void {
     this.showModal.set('renameDashboard');
   }
 
-  renameTab() {
+  renameTab(): void {
     this.showModal.set('renameTab');
   }
 
-  close() {
+  addCard(): void {
+    this.showModal.set('addCard');
+  }
+
+  close(): void {
     this.showModal.set('');
   }
 }

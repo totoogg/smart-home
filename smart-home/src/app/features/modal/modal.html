@@ -26,6 +26,9 @@
           (handleClose)="modal.close()"
         />
       }
+      @if (modal.showModal() === "addCard") {
+        <app-add-card (handleClose)="modal.close()" />
+      }
     </div>
   </div>
 }

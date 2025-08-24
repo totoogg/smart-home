@@ -3,6 +3,10 @@
 
   .wrapper {
     width: calc(100% - 360px);
+
+    @media (max-width: 900px) {
+      width: 100%;
+    }
   }
 
   .edit {

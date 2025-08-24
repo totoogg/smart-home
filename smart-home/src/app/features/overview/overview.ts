@@ -8,16 +8,15 @@ import {
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { CardList } from './card-list/card-list';
 import { DataApi } from '../../core/services/data-api';
+import { Edit } from '../../core/services/edit';
 import { Header } from './header/header';
 import { Layout } from '../../core/layout/layout';
 import { Tab } from '../../core/types/types';
 import { map } from 'rxjs';
-import { Edit } from '../../core/services/edit';
 
 @Component({
   selector: 'app-overview',
   imports: [Header, CardList, Layout],
-  standalone: true,
   templateUrl: './overview.html',
   styleUrl: './overview.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

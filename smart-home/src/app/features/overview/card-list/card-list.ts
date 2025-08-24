@@ -15,6 +15,7 @@ import { Card } from '../../../shared/components/card/card';
 import { DataApi } from '../../../core/services/data-api';
 import { Edit } from '../../../core/services/edit';
 import { MatIconModule } from '@angular/material/icon';
+import { Modal } from '../../../core/services/modal';
 
 @Component({
   selector: 'app-card-list',
@@ -26,6 +27,7 @@ import { MatIconModule } from '@angular/material/icon';
 export class CardList {
   dataApi = inject(DataApi);
   edit = inject(Edit);
+  modal = inject(Modal);
   readonly tabs = input<Tab[] | undefined>([]);
   readonly currentTub = input<string | undefined>('');
 

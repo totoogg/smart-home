@@ -1,0 +1,86 @@
+<div class="title">
+  <app-close (click)="handleClose.emit()" />
+  <p>Add Card</p>
+</div>
+
+<div class="wrapper">
+  <div
+    tabindex="0"
+    role="button"
+    class="entity"
+    [class.choose]="chosen() === 'entities'"
+    (click)="chooseCard('entities')"
+  >
+    <p>Entities</p>
+    <div class="show-content">
+      <div class="entities-content">
+        <mat-icon class="icon">visibility</mat-icon>
+        <p class="describe">Backup Manager state</p>
+        <p>Idle</p>
+      </div>
+      <div class="entities-content">
+        <mat-icon class="icon">brightness_6</mat-icon>
+        <p class="describe">Sun Next dawn</p>
+        <p>In 21 hours</p>
+      </div>
+      <div class="entities-content">
+        <mat-icon class="icon">brightness_6</mat-icon>
+        <p class="describe">Sun Next dust</p>
+        <p>In 14 hours</p>
+      </div>
+    </div>
+  </div>
+
+  <div
+    tabindex="0"
+    role="button"
+    class="entity"
+    [class.choose]="chosen() === 'entity'"
+    (click)="chooseCard('entity')"
+  >
+    <p>Entity</p>
+    <div class="show-entity">
+      <div class="entity-content">
+        <p>Backup Manager state</p>
+        <mat-icon class="icon">visibility</mat-icon>
+      </div>
+      <p>Idle</p>
+    </div>
+  </div>
+
+  <div
+    tabindex="0"
+    role="button"
+    class="entity"
+    [class.choose]="chosen() === 'glance'"
+    (click)="chooseCard('glance')"
+  >
+    <p>Glance</p>
+    <div class="glance-content">
+      <div class="show-glance">
+        <p class="glance-text">Backup Manager state</p>
+        <mat-icon class="icon">visibility</mat-icon>
+        <p>Idle</p>
+      </div>
+      <div class="show-glance">
+        <p class="glance-text">Sun Next dawn</p>
+        <mat-icon class="icon">brightness_6</mat-icon>
+        <p>In 21 hours</p>
+      </div>
+      <div class="show-glance">
+        <p class="glance-text">Sun Next dust</p>
+        <mat-icon class="icon">brightness_6</mat-icon>
+        <p>In 14 hours</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  @if (chosen()) {
+    <button type="button" class="button" (click)="addCard()">Save</button>
+  }
+  <button type="button" class="button" (click)="handleClose.emit()">
+    Cancel
+  </button>
+</div>

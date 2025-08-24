@@ -9,7 +9,7 @@
 }
 
 @if (edit.editMode()) {
-  <button class="add-card" type="button">
+  <button class="add-card" type="button" (click)="modal.addCard()">
     <mat-icon class="icon">add</mat-icon> ADD CARD
   </button>
 }

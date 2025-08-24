@@ -10,15 +10,14 @@ import {
 } from '@angular/core';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 import { DataApi } from '../../../core/services/data-api';
-import { MatIconModule } from '@angular/material/icon';
-import type { Tab } from '../../../core/types/types';
-import { Modal } from '../../../core/services/modal';
 import { Edit } from '../../../core/services/edit';
+import { MatIconModule } from '@angular/material/icon';
+import { Modal } from '../../../core/services/modal';
+import type { Tab } from '../../../core/types/types';
 
 @Component({
   selector: 'app-header',
   imports: [MatTabsModule, MatIconModule],
-  standalone: true,
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,11 +57,11 @@ export class Header {
     }
   }
 
-  deleteCurrentDashboard() {
+  deleteCurrentDashboard(): void {
     this.modal.deleteDashboard();
   }
 
-  editMode(data: boolean) {
+  editMode(data: boolean): void {
     if (data) {
       this.edit.openEditMode();
     } else {
@@ -70,7 +69,7 @@ export class Header {
     }
   }
 
-  createNewTab(event: MouseEvent) {
+  createNewTab(event: MouseEvent): void {
     event.stopPropagation();
     console.log('create Tab');
   }
