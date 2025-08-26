@@ -65,6 +65,11 @@ export default tsEslint.config(
           style: "camelCase",
         },
       ],
+      "one-var": ["error", { var: "never" }],
+      "@typescript-eslint/no-magic-numbers": [
+        "error",
+        { ignoreReadonlyClassProperties: true },
+      ],
       "@angular-eslint/component-selector": [
         "error",
         {

@@ -12,7 +12,7 @@ import {
   input,
 } from '@angular/core';
 import { Card } from '../../../shared/components/card/card';
-import { DataApi } from '../../../core/services/data-api';
+import { DashboardState } from '../../../core/services/dashboard-state';
 
 @Component({
   selector: 'app-card-list',
@@ -22,18 +22,18 @@ import { DataApi } from '../../../core/services/data-api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardList {
-  dataApi = inject(DataApi);
+  state = inject(DashboardState);
   readonly tabs = input<Tab[] | undefined>([]);
   readonly currentTub = input<string | undefined>('');
 
   readonly currentCards = computed(this.computeCurrentCards.bind(this));
 
   toggleCardDevice(toggle: ToggleCardDevice): void {
-    this.dataApi.updateData(toggle.id, toggle.devices);
+    this.state.updateData(toggle.id, toggle.devices);
   }
 
   toggleGroupDevice(toggle: ToggleGroupDevice): void {
-    this.dataApi.updateGroup(toggle.id, toggle.toggle);
+    this.state.updateGroup(toggle.id, toggle.toggle);
   }
 
   private computeCurrentCards(): CardType[][] {

@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { CardList } from './card-list/card-list';
-import { DataApi } from '../../core/services/data-api';
+import { DashboardState } from '../../core/services/dashboard-state';
 import { Header } from './header/header';
 import { Layout } from '../../core/layout/layout';
 import { Tab } from '../../core/types/types';
@@ -16,13 +16,12 @@ import { map } from 'rxjs';
 @Component({
   selector: 'app-overview',
   imports: [Header, CardList, Layout],
-  standalone: true,
   templateUrl: './overview.html',
   styleUrl: './overview.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Overview {
-  dataApi = inject(DataApi);
+  state = inject(DashboardState);
   router = inject(Router);
   activeRoute = inject(ActivatedRoute);
 
@@ -41,12 +40,13 @@ export class Overview {
   readonly activeTabId = computed(this.computeActiveTabId.bind(this));
 
   async handleTabSelected(tabId: string): Promise<void> {
+    this.state.updateTab(tabId);
     const parameters = this.params();
     await this.router.navigate(['/dashboard', parameters?.dashboardId, tabId]);
   }
 
   private computeTabs(): Tab[] {
-    return this.dataApi.dataTabs()?.tabs ?? [];
+    return this.state.dataTabs()?.tabs ?? [];
   }
 
   private computeActiveTabId(): string {

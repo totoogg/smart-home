@@ -3,25 +3,21 @@ import {
   Component,
   computed,
   effect,
-  inject,
   input,
   output,
   signal,
 } from '@angular/core';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
-import { DataApi } from '../../../core/services/data-api';
 import type { Tab } from '../../../core/types/types';
 
 @Component({
   selector: 'app-header',
   imports: [MatTabsModule],
-  standalone: true,
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Header {
-  dataApi = inject(DataApi);
   readonly tabs = input.required<Tab[]>();
   readonly handleTabClick = output<string>();
 
@@ -49,7 +45,6 @@ export class Header {
     if (tabs.length > event.index) {
       const tab = tabs[event.index];
       this.handleTabClick.emit(tab.id);
-      this.dataApi.updateTab(tab.id);
     }
   }
 

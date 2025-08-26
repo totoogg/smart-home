@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { Subject, filter, takeUntil } from 'rxjs';
-import { DataApi } from '../../../services/data-api';
+import { DashboardState } from '../../../services/dashboard-state';
 import { MatIconModule } from '@angular/material/icon';
 import { PartialLinkActiveDirective } from '../../../../shared/directives/partial-link-active';
 
@@ -19,15 +19,35 @@ import { PartialLinkActiveDirective } from '../../../../shared/directives/partia
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavList implements OnInit, OnDestroy {
-  data = inject(DataApi);
+  state = inject(DashboardState);
   router = inject(Router);
 
   private readonly destroy$ = new Subject<void>();
 
   constructor() {
-    this.data.initializeDashboard().catch(() => {
-      this.data.currentTab.set(null);
-    });
+    this.state
+      .initializeDashboard()
+      .then(async (data) => {
+        const zero = 0;
+        if (data.length > zero) {
+          const [firstDashboard] = data;
+          const firstTab = this.state.dataTabs()?.tabs[zero];
+
+          if (firstTab) {
+            await this.router.navigate([
+              '/dashboard',
+              firstDashboard.id,
+              firstTab.id,
+            ]);
+          }
+        } else {
+          await this.router.navigate(['/dashboard', null, null]);
+        }
+      })
+      .catch(async () => {
+        this.state.currentTab.set(null);
+        await this.router.navigate(['/dashboard', null, null]);
+      });
   }
 
   ngOnInit(): void {
@@ -38,7 +58,7 @@ export class NavList implements OnInit, OnDestroy {
       )
       .subscribe((event) => {
         this.updateActiveState(event.url).catch(() => {
-          this.data.currentTab.set(null);
+          this.state.currentTab.set(null);
         });
       });
   }
@@ -53,9 +73,9 @@ export class NavList implements OnInit, OnDestroy {
       dashboard = Number(url.split('/').at(-arrayIndex));
 
     if (dashboard) {
-      await this.data.getTabById(
-        this.data.dataDashboards()[dashboard - arrayIndex].id,
-      );
+      const { id } = this.state.dataDashboards()[dashboard - arrayIndex];
+      await this.state.getTabById(id);
+      await this.router.navigate(['/dashboard', id, this.state.currentTab()]);
     }
   }
 }

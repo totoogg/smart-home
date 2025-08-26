@@ -5,7 +5,7 @@ import { USER_TOKEN } from '../../../shared/consts/local-storage';
 @Injectable({
   providedIn: 'root',
 })
-export class LocalStorage {
+export class TokenStorage {
   getToken(): AuthResponse | null {
     try {
       const data = localStorage.getItem(USER_TOKEN) ?? '',

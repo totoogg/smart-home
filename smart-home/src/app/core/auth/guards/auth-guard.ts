@@ -1,18 +1,14 @@
 import { type CanActivateFn, Router } from '@angular/router';
 import { Auth } from '../services/auth';
-import { Loading } from '../../services/loading';
 import { inject } from '@angular/core';
 
 export const authGuard: CanActivateFn = () => {
-  const loading = inject(Loading),
-    router = inject(Router),
-    token = inject(Auth);
+  const router = inject(Router);
+  const token = inject(Auth).token();
 
-  if (token.token$() !== '') {
+  if (token !== '') {
     return true;
   }
-
-  loading.setIsLoading(true);
 
   return router.createUrlTree(['/login']);
 };

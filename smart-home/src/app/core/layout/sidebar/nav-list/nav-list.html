@@ -1,5 +1,5 @@
-@if (data.dataDashboards()) {
-  @for (item of data.dataDashboards(); track item.id) {
+@if (state.dataDashboards()) {
+  @for (item of state.dataDashboards(); track item.id) {
     <a
       class="content"
       [appPartialLinkActive]="`/dashboard/${item.id}`"
