@@ -85,15 +85,84 @@ export const Store = signalStore(
     },
     getDevices: rxMethod(
       pipe(
+        tap(() => {
+          patchState(store, { loading: true });
+        }),
         switchMap(() =>
           apiService.getDevices().pipe(
             tap((data) => {
-              patchState(store, { editDevices: data });
+              patchState(store, { editDevices: data, loading: false });
             }),
             catchError((error: unknown) => {
               const errorMessage =
                 error instanceof Error ? error.message : 'Unknown error';
-              patchState(store, { error: errorMessage });
+              patchState(store, { error: errorMessage, loading: false });
+              return of(null);
+            }),
+          ),
+        ),
+      ),
+    ),
+    deleteDashboard: rxMethod<string>(
+      pipe(
+        tap(() => {
+          patchState(store, { loading: true });
+        }),
+        switchMap((id) =>
+          apiService.deleteDashboard(id).pipe(
+            switchMap(() =>
+              apiService.getDashboards().pipe(
+                switchMap((dashboards) => {
+                  const zero = 0;
+                  const currentDashboardTitle = dashboards[zero]?.title || null;
+                  const currentDashboardId = dashboards[zero]?.id || null;
+
+                  patchState(store, {
+                    dashboards,
+                    currentDashboardTitle,
+                    currentDashboardId,
+                  });
+
+                  if (currentDashboardId !== null) {
+                    return apiService.getTabById(currentDashboardId).pipe(
+                      tap((data) => {
+                        const firstTab = data.tabs[zero];
+                        patchState(store, {
+                          dataTabs: data,
+                          currentTabTitle: firstTab.title,
+                          currentTab: firstTab.id,
+                          loading: false,
+                        });
+                      }),
+                      catchError((error: unknown) => {
+                        const errorMessage =
+                          error instanceof Error
+                            ? error.message
+                            : 'Unknown error';
+                        patchState(store, {
+                          error: errorMessage,
+                          loading: false,
+                        });
+                        return of(null);
+                      }),
+                    );
+                  }
+
+                  patchState(store, { loading: false });
+                  return of(null);
+                }),
+                catchError((error: unknown) => {
+                  const errorMessage =
+                    error instanceof Error ? error.message : 'Unknown error';
+                  patchState(store, { error: errorMessage, loading: false });
+                  return of(null);
+                }),
+              ),
+            ),
+            catchError((error: unknown) => {
+              const errorMessage =
+                error instanceof Error ? error.message : 'Unknown error';
+              patchState(store, { error: errorMessage, loading: false });
               return of(null);
             }),
           ),

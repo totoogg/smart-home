@@ -42,6 +42,11 @@ export class Modal {
     }
   }
 
+  deleteDashboard(id: string | null): void {
+    this.dashboard.deleteDashboard(id);
+    this.modal.close();
+  }
+
   rename(e: string): void {
     if (this.modal.showModal() === 'renameDashboard') {
       console.log('renameDashboard', e);

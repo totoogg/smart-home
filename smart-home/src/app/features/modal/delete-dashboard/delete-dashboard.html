@@ -1,6 +1,6 @@
 <div class="title">
-  <app-close />
-  <p>Delete {{ id() }} Dashboard</p>
+  <app-close (click)="handleClose.emit()" />
+  <p>Delete {{ title() }} Dashboard</p>
 </div>
 <p>Are you sure?</p>
 <div class="content">

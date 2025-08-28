@@ -15,8 +15,9 @@
       }
       @if (modal.showModal() === "deleteDashboard") {
         <app-delete-dashboard
-          [id]="store.currentDashboardTitle()"
-          (handleDelete)="dashboard.deleteDashboard()"
+          [title]="store.currentDashboardTitle()"
+          [id]="store.currentDashboardId()"
+          (handleDelete)="deleteDashboard($event)"
           (handleClose)="modal.close()"
         />
       }

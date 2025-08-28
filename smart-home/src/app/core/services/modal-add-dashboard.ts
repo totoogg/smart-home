@@ -24,7 +24,7 @@ export class ModalAddDashboard {
     this.store.createDashboard(data);
   }
 
-  deleteDashboard(): void {
-    console.log('delete');
+  deleteDashboard(id: string | null): void {
+    this.store.deleteDashboard(id ?? '');
   }
 }

@@ -24,12 +24,16 @@ export class DataApi {
   }
 
   createDashboard(dashboard: Omit<Dashboards, 'tabs'>): Observable<Dashboards> {
-    return this.http.post<Dashboards>(`${this.dataUrl}/dashboards`, dashboard);
+    return this.http.post<Dashboards>(this.dataUrl, dashboard);
   }
 
   getTabById(id: string): Observable<Data> {
     return this.http
       .get<Data>(`${this.dataUrl}/${id}`)
       .pipe(retry(this.retryCount));
+  }
+
+  deleteDashboard(id: string): Observable<unknown> {
+    return this.http.delete<unknown>(`${this.dataUrl}/${id}`);
   }
 }
