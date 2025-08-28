@@ -40,7 +40,12 @@ export class PartialLinkActiveDirective implements OnInit, OnDestroy {
   }
 
   private updateActiveState(url: string): void {
-    const isActive = url.startsWith(this.basePath());
+    const arrayUrl = url.split('/');
+    const arrayBasePath = this.basePath().split('/');
+    const indexUrl = 2;
+    const indexBasePath = 1;
+    const isActive =
+      arrayUrl.at(-indexUrl) === arrayBasePath.at(-indexBasePath);
 
     if (isActive) {
       this.renderer.addClass(this.element.nativeElement, 'active');

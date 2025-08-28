@@ -5,6 +5,8 @@
   width: calc(100% - 20px);
   flex-direction: column;
   gap: 10px;
+  height: 80%;
+  overflow-y: auto;
 
   .content {
     cursor: pointer;

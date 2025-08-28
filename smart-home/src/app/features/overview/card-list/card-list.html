@@ -5,7 +5,10 @@
     [card]="item"
     (toggleCardDevice)="toggleCardDevice($event)"
     (toggleGroupDevice)="toggleGroupDevice($event)"
+    (editCard)="editCard($event)"
   />
+} @empty {
+  <p class="empty">Empty. Create a card.</p>
 }
 
 @if (edit.editMode()) {

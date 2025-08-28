@@ -1,10 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { ModalDashboard } from '../types/modal';
+import { Store } from '../state/dashboard-signal-store';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ModalAddDashboard {
+  store = inject(Store);
   readonly icons = [
     { icon: 'home', name: 'Home' },
     { icon: 'lightbulbOutline', name: 'Light' },
@@ -18,11 +20,11 @@ export class ModalAddDashboard {
     { icon: 'router', name: 'Router' },
   ];
 
-  createDashboard(data: ModalDashboard) {
-    console.log(data);
+  createDashboard(data: ModalDashboard): void {
+    this.store.createDashboard(data);
   }
 
-  deleteDashboard() {
+  deleteDashboard(): void {
     console.log('delete');
   }
 }

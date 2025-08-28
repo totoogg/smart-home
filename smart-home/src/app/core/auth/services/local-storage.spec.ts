@@ -1,13 +1,13 @@
-import { LocalStorage } from './local-storage';
 import { TestBed } from '@angular/core/testing';
+import { TokenStorage } from './local-storage';
 
-describe('LocalStorage', () => {
-  let service: LocalStorage =
-    TestBed.createComponent(LocalStorage).componentInstance;
+describe('TokenStorage', () => {
+  let service: TokenStorage =
+    TestBed.createComponent(TokenStorage).componentInstance;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(LocalStorage);
+    service = TestBed.inject(TokenStorage);
   });
 
   it('should be created', () => {

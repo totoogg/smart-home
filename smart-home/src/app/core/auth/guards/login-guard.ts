@@ -3,10 +3,10 @@ import { Auth } from '../services/auth';
 import { inject } from '@angular/core';
 
 export const loginGuard: CanActivateFn = () => {
-  const router = inject(Router),
-    token = inject(Auth);
+  const router = inject(Router);
+  const token = inject(Auth).token();
 
-  if (!token.token$()) {
+  if (!token) {
     return true;
   }
 

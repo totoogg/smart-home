@@ -1,5 +1,10 @@
 @if (modal.showModal()) {
-  <div class="modal" (click)="close($event)">
+  <div
+    class="modal"
+    tabindex="0"
+    (click)="close($event)"
+    (keydown)="close($event)"
+  >
     <div class="content">
       @if (modal.showModal() === "addDashboard") {
         <app-add-dashboard
@@ -10,7 +15,7 @@
       }
       @if (modal.showModal() === "deleteDashboard") {
         <app-delete-dashboard
-          [id]="data.currentDashboardTitle()"
+          [id]="store.currentDashboardTitle()"
           (handleDelete)="dashboard.deleteDashboard()"
           (handleClose)="modal.close()"
         />
@@ -20,7 +25,7 @@
         modal.showModal() === "renameTab"
       ) {
         <app-rename
-          [component]="renameComponent() === 'renameDashboard'"
+          [component]="modal.showModal() === 'renameDashboard'"
           [title]="renameComponent()"
           (handleRename)="rename($event ?? '')"
           (handleClose)="modal.close()"
@@ -28,6 +33,13 @@
       }
       @if (modal.showModal() === "addCard") {
         <app-add-card (handleClose)="modal.close()" />
+      }
+      @if (modal.showModal() === "entitiesConfiguration") {
+        <app-entities
+          [card]="store.editCard()"
+          [devices]="store.editDevices()"
+          (handleClose)="modal.close()"
+        />
       }
     </div>
   </div>

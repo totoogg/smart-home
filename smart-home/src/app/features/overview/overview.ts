@@ -5,13 +5,13 @@ import {
   computed,
   inject,
 } from '@angular/core';
+import { Tab, TabParameters } from '../../core/types/types';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { CardList } from './card-list/card-list';
-import { DataApi } from '../../core/services/data-api';
 import { Edit } from '../../core/services/edit';
 import { Header } from './header/header';
 import { Layout } from '../../core/layout/layout';
-import { Tab } from '../../core/types/types';
+import { Store } from '../../core/state/dashboard-signal-store';
 import { map } from 'rxjs';
 
 @Component({
@@ -22,7 +22,7 @@ import { map } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Overview {
-  dataApi = inject(DataApi);
+  store = inject(Store);
   router = inject(Router);
   activeRoute = inject(ActivatedRoute);
   edit = inject(Edit);
@@ -41,13 +41,15 @@ export class Overview {
 
   readonly activeTabId = computed(this.computeActiveTabId.bind(this));
 
-  async handleTabSelected(tabId: string): Promise<void> {
+  async handleTabSelected(tab: TabParameters): Promise<void> {
     const parameters = this.params();
-    await this.router.navigate(['/dashboard', parameters?.dashboardId, tabId]);
+    this.store.updateCurrentTab(tab.id);
+    this.store.updateCurrentTabTitle(tab.title);
+    await this.router.navigate(['/dashboard', parameters?.dashboardId, tab.id]);
   }
 
   private computeTabs(): Tab[] {
-    return this.dataApi.dataTabs()?.tabs ?? [];
+    return this.store.dataTabs()?.tabs ?? [];
   }
 
   private computeActiveTabId(): string {

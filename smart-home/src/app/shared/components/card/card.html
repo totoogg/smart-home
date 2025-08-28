@@ -36,6 +36,8 @@
     <mat-icon class="icon">remove</mat-icon>
     <div class="circus">{{ index() }}</div>
     <mat-icon class="icon">add</mat-icon>
-    <mat-icon class="icon">more_vert</mat-icon>
+    <mat-icon class="icon" (click)="editCard.emit(card()?.id || '0')"
+      >more_vert</mat-icon
+    >
   </div>
 }

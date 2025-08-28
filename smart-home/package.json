@@ -22,9 +22,6 @@
   },
   "private": true,
   "dependencies": {
-    "express": "^5.1.0",
-    "json-server": "^0.17.4",
-    "lodash": "^4.17.21",
     "@angular/cdk": "^20.1.2",
     "@angular/common": "^20.1.0",
     "@angular/compiler": "^20.1.0",
@@ -33,6 +30,10 @@
     "@angular/material": "^20.1.2",
     "@angular/platform-browser": "^20.1.0",
     "@angular/router": "^20.1.0",
+    "@ngrx/signals": "^20.0.1",
+    "express": "^5.1.0",
+    "json-server": "^0.17.4",
+    "lodash": "^4.17.21",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

@@ -1,7 +1,7 @@
 @if (edit.editMode()) {
   <div class="dashboard">
     <div class="dashboard-edit">
-      {{ dataApi.currentDashboardTitle() }}
+      {{ currentDashboardTitle() }}
       <mat-icon class="dashboard-icon" (click)="modal.renameDashboard()"
         >create</mat-icon
       >
@@ -15,47 +15,68 @@
   </div>
 }
 
-<mat-tab-group
-  mat-stretch-tabs="false"
-  mat-align-tabs="start"
-  [class]="edit.editMode() ? 'header' : ''"
-  [selectedIndex]="activeTabIndex()"
-  (selectedTabChange)="onTabChanged($event)"
->
-  @for (item of tabs(); track $index) {
-    <mat-tab>
-      <ng-template mat-tab-label>
-        @if (edit.editMode() && dataApi.currentTab() === item.id) {
-          <div class="edit-tab-block">
-            <mat-icon [class]="$first ? 'deactivate-icon' : 'dashboard-icon'"
-              >arrow_back</mat-icon
-            >
-            <div class="edit-tab">
-              {{ item.title }}
-              <mat-icon class="dashboard-icon" (click)="modal.renameTab()"
-                >create</mat-icon
+@if (tabs().length > 0) {
+  <mat-tab-group
+    mat-stretch-tabs="false"
+    mat-align-tabs="start"
+    [class]="edit.editMode() ? 'header' : ''"
+    [selectedIndex]="activeTabIndex()"
+    (selectedTabChange)="onTabChanged($event)"
+  >
+    @for (item of tabs(); track $index) {
+      <mat-tab>
+        <ng-template mat-tab-label>
+          @if (edit.editMode() && currentTab() === item.id) {
+            <div class="edit-tab-block">
+              <mat-icon [class]="$first ? 'deactivate-icon' : 'dashboard-icon'"
+                >arrow_back</mat-icon
+              >
+              <div class="edit-tab">
+                {{ item.title }}
+                <mat-icon class="dashboard-icon" (click)="modal.renameTab()"
+                  >create</mat-icon
+                >
+              </div>
+              <mat-icon [class]="$last ? 'deactivate-icon' : 'dashboard-icon'"
+                >arrow_forward</mat-icon
               >
             </div>
-            <mat-icon [class]="$last ? 'deactivate-icon' : 'dashboard-icon'"
-              >arrow_forward</mat-icon
-            >
-          </div>
-        } @else {
-          {{ item.title }}
-        }
-      </ng-template>
-    </mat-tab>
-  }
+          } @else {
+            {{ item.title }}
+          }
+        </ng-template>
+      </mat-tab>
+    }
+    @if (edit.editMode()) {
+      <mat-tab
+        ><ng-template mat-tab-label
+          ><mat-icon class="icon" (click)="createNewTab($event)"
+            >add</mat-icon
+          ></ng-template
+        ></mat-tab
+      >
+    }
+  </mat-tab-group>
+} @else {
   @if (edit.editMode()) {
-    <mat-tab
-      ><ng-template mat-tab-label
-        ><mat-icon class="icon" (click)="createNewTab($event)"
-          >add</mat-icon
-        ></ng-template
-      ></mat-tab
+    <mat-tab-group
+      mat-stretch-tabs="false"
+      mat-align-tabs="start"
+      [class]="edit.editMode() ? 'header' : ''"
+      [selectedIndex]="activeTabIndex()"
+      (selectedTabChange)="onTabChanged($event)"
     >
+      <mat-tab
+        ><ng-template mat-tab-label
+          ><mat-icon class="icon" (click)="createNewTab($event)"
+            >add</mat-icon
+          ></ng-template
+        ></mat-tab
+      >
+    </mat-tab-group>
   }
-</mat-tab-group>
+  <p class="empty">Empty. Create a tab.</p>
+}
 
 @if (!edit.editMode()) {
   <div class="control">

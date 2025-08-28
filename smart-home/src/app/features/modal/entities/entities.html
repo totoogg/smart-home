@@ -1,0 +1,39 @@
+<div class="title">
+  <app-close (click)="handleClose.emit()" />
+  <p>Entities card configuration</p>
+</div>
+
+<p>Entities</p>
+
+<form class="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="field">
+    <div class="content">
+      <label for="id">Title</label
+      ><input
+        class="input"
+        required
+        formControlName="id"
+        placeholder="ID"
+        type="text"
+        id="id"
+      />
+    </div>
+  </div>
+
+  <div formArrayName="devices">
+    @for (devices of getFormsControls()["controls"]; track $index) {
+      <p>{{ devices.getRawValue().label }}</p>
+    }
+  </div>
+
+  <button type="button" (click)="addDevice()">add</button>
+
+  <button
+    class="button"
+    type="button"
+    [disabled]="!form.valid"
+    (click)="onSubmit()"
+  >
+    Save
+  </button>
+</form>

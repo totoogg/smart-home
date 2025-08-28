@@ -12,10 +12,11 @@ import {
   input,
 } from '@angular/core';
 import { Card } from '../../../shared/components/card/card';
-import { DataApi } from '../../../core/services/data-api';
 import { Edit } from '../../../core/services/edit';
 import { MatIconModule } from '@angular/material/icon';
 import { Modal } from '../../../core/services/modal';
+import { Store } from '../../../core/state/dashboard-signal-store';
+import { DashboardState } from '../../../core/services/dashboard-state';
 
 @Component({
   selector: 'app-card-list',
@@ -25,7 +26,8 @@ import { Modal } from '../../../core/services/modal';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardList {
-  dataApi = inject(DataApi);
+  store = inject(Store);
+  state = inject(DashboardState);
   edit = inject(Edit);
   modal = inject(Modal);
   readonly tabs = input<Tab[] | undefined>([]);
@@ -34,11 +36,16 @@ export class CardList {
   readonly currentCards = computed(this.computeCurrentCards.bind(this));
 
   toggleCardDevice(toggle: ToggleCardDevice): void {
-    this.dataApi.updateData(toggle.id, toggle.devices);
+    this.state.updateData(toggle.id, toggle.devices);
   }
 
   toggleGroupDevice(toggle: ToggleGroupDevice): void {
-    this.dataApi.updateGroup(toggle.id, toggle.toggle);
+    this.state.updateGroup(toggle.id, toggle.toggle);
+  }
+
+  editCard(id: string): void {
+    this.modal.entitiesConfiguration();
+    this.store.openEditCard(id);
   }
 
   private computeCurrentCards(): CardType[] {

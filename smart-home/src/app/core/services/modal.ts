@@ -26,6 +26,10 @@ export class Modal {
     this.showModal.set('addCard');
   }
 
+  entitiesConfiguration(): void {
+    this.showModal.set('entitiesConfiguration');
+  }
+
   close(): void {
     this.showModal.set('');
   }

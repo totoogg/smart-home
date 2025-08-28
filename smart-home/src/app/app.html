@@ -1,6 +1,5 @@
 <router-outlet />
-@if (isLoading.isLoading$()) {
+<app-modal />
+@if (isLoading.loading()) {
   <app-loading />
 }
-
-<app-modal />

@@ -9,11 +9,10 @@ import {
   signal,
 } from '@angular/core';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
-import { DataApi } from '../../../core/services/data-api';
+import type { Tab, TabParameters } from '../../../core/types/types';
 import { Edit } from '../../../core/services/edit';
 import { MatIconModule } from '@angular/material/icon';
 import { Modal } from '../../../core/services/modal';
-import type { Tab } from '../../../core/types/types';
 
 @Component({
   selector: 'app-header',
@@ -23,11 +22,12 @@ import type { Tab } from '../../../core/types/types';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Header {
-  dataApi = inject(DataApi);
   modal = inject(Modal);
   edit = inject(Edit);
+  readonly currentTab = input<string | null>(null);
+  readonly currentDashboardTitle = input<string | null>(null);
   readonly tabs = input.required<Tab[]>();
-  readonly handleTabClick = output<string>();
+  readonly handleTabClick = output<TabParameters>();
 
   readonly activeTabIndex = signal<number | null>(null);
 
@@ -51,9 +51,8 @@ export class Header {
   onTabChanged(event: MatTabChangeEvent): void {
     const tabs = this.tabs();
     if (tabs.length > event.index) {
-      const tab = tabs[event.index];
-      this.handleTabClick.emit(tab.id);
-      this.dataApi.updateTab(tab.id, tab.title);
+      const { id, title } = tabs[event.index];
+      this.handleTabClick.emit({ id, title });
     }
   }
 

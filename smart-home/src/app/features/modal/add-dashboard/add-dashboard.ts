@@ -1,15 +1,21 @@
 import {
+  AbstractControl,
+  NonNullableFormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
+import {
   ChangeDetectionStrategy,
   Component,
   inject,
   input,
   output,
-  signal,
 } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
 import { Close } from '../../../shared/components/close/close';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 import { ModalDashboard } from '../../../core/types/modal';
+import { Store } from '../../../core/state/dashboard-signal-store';
 
 @Component({
   selector: 'app-add-dashboard',
@@ -22,29 +28,52 @@ export class AddDashboard {
   readonly icons = input<{ icon: string; name: string }[]>([]);
   readonly handleSubmit = output<ModalDashboard>();
   readonly handleClose = output();
+  readonly formBuilder = inject(NonNullableFormBuilder);
+  store = inject(Store);
+  readonly maxLengthId = 30;
+  readonly maxLengthTitle = 50;
+  readonly minLength = 3;
 
-  readonly formBuilder = inject(FormBuilder);
-
-  dashboard = this.formBuilder.group({
+  dashboardForm = this.formBuilder.group({
     id: [
       '',
-      [Validators.required, Validators.maxLength(30), Validators.minLength(3)],
+      [
+        Validators.required,
+        Validators.maxLength(this.maxLengthId),
+        Validators.minLength(this.minLength),
+        this.validatorId.bind(this),
+      ],
     ],
     title: [
       '',
-      [Validators.required, Validators.maxLength(50), Validators.minLength(3)],
+      [
+        Validators.required,
+        Validators.maxLength(this.maxLengthTitle),
+        Validators.minLength(this.minLength),
+      ],
     ],
     icon: ['', Validators.required],
   });
 
-  onSubmit() {
-    const { icon, id, title } = this.dashboard.value;
-    if (this.dashboard.valid) {
+  validatorId(control: AbstractControl): ValidationErrors | null {
+    const id = typeof control.value === 'string' ? control.value : '';
+    this.store.updateCreateDashboardId(id.toLocaleLowerCase());
+
+    if (!this.store.uniqueDashboard()) {
+      return null;
+    }
+    return { idValidator: true };
+  }
+
+  onSubmit(): void {
+    const { icon, id, title } = this.dashboardForm.value;
+    if (this.dashboardForm.valid) {
       this.handleSubmit.emit({
         icon: icon ?? '',
         id: id ?? '',
         title: title ?? '',
       });
+      this.handleClose.emit();
     }
   }
 }

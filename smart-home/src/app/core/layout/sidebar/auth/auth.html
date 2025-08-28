@@ -1,5 +1,5 @@
-<div class="icon">{{ profile.data$()?.initials }}</div>
-<span>{{ profile.data$()?.fullName }}</span>
+<div class="icon">{{ profile.data()?.initials }}</div>
+<span>{{ profile.data()?.fullName }}</span>
 <button class="button" type="button" matButton="filled" (click)="auth.logOut()">
   LogOut<mat-icon class="logout">logout</mat-icon>
 </button>

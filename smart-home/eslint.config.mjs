@@ -52,6 +52,11 @@ export default tsEslint.config(
       "@typescript-eslint/consistent-type-definitions": ["error", "type"],
       "@angular-eslint/component-class-suffix": "off",
       "@angular-eslint/no-developer-preview": "off",
+      "one-var": ["error", { var: "never" }],
+      "@typescript-eslint/no-magic-numbers": [
+        "error",
+        { ignoreReadonlyClassProperties: true },
+      ],
       "@typescript-eslint/explicit-member-accessibility": [
         "error",
         {

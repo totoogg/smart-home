@@ -44,3 +44,8 @@ export type Dashboards = {
   title: string;
   icon: string;
 };
+
+export type TabParameters = {
+  id: string;
+  title: string;
+};
