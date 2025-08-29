@@ -105,11 +105,29 @@ export const Store = signalStore(
       const originTabs = structuredClone(store.dataTabs());
       patchState(store, { originTabs, originDashboard });
     },
+    addNewCard(name: string): void {
+      const card = {
+        id: `${Date.now()}`,
+        title: '',
+        layout: name,
+        items: [],
+      };
+      const tabs = structuredClone(store.dataTabs());
+      if (!tabs?.tabs) return;
+
+      const index = tabs.tabs.findIndex(
+        (element) => element.id === store.currentTab(),
+      );
+
+      tabs.tabs[index].cards.push(card);
+
+      patchState(store, { dataTabs: tabs });
+    },
     addNewTab(name: string): void {
       const tadId = name.toLocaleLowerCase().split(' ').join('-');
       const tabs = structuredClone(store.dataTabs());
       tabs?.tabs.push({
-        id: tadId,
+        id: tadId + Date.now(),
         title: name,
         cards: [],
       });

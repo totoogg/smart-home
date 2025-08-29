@@ -56,8 +56,8 @@ export class Card {
     this.toggleCardDevice.emit({
       id: this.card()?.id ?? '',
       devices: {
-        label: this.devices()[index].label,
-        state: !(this.devices()[index].state ?? false),
+        label: this.devices()[index]?.label,
+        state: !(this.devices()[index]?.state ?? false),
       },
     });
   }
@@ -97,7 +97,7 @@ export class Card {
   private computeDetected(): boolean | undefined {
     const index = 0;
 
-    return this.items()[index].state;
+    return this.items()[index]?.state;
   }
 
   private computeGroupToggle(): boolean {

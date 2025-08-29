@@ -27,12 +27,7 @@ export class Modal {
   dashboard = inject(ModalAddDashboard);
   store = inject(Store);
 
-  readonly renameComponent = computed(() => {
-    if (this.modal.showModal() === 'renameDashboard') {
-      return this.store.currentDashboardTitle();
-    }
-    return this.store.currentTabTitle();
-  });
+  readonly renameComponent = computed(this.computeRenameComponent.bind(this));
 
   close(event: MouseEvent | KeyboardEvent): void {
     const { target } = event;
@@ -63,7 +58,35 @@ export class Modal {
     this.modal.close();
   }
 
-  saveTab(name: string) {
-    console.log(name);
+  addCard(name: string): void {
+    switch (name) {
+      case 'glance': {
+        this.store.addNewCard('horizontalLayout');
+
+        break;
+      }
+      case 'entities': {
+        this.store.addNewCard('verticalLayout');
+
+        break;
+      }
+      case 'entity': {
+        this.store.addNewCard('singleDevice');
+
+        break;
+      }
+      default: {
+        break;
+      }
+    }
+
+    this.modal.close();
+  }
+
+  private computeRenameComponent(): string {
+    if (this.modal.showModal() === 'renameDashboard') {
+      return this.store.currentDashboardTitle() ?? '';
+    }
+    return this.store.currentTabTitle() ?? '';
   }
 }
