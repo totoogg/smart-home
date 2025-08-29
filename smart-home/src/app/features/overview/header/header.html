@@ -8,7 +8,9 @@
     </div>
     <div>
       <div class="control-edit">
-        <button type="button" class="button">DISCARD</button>
+        <button type="button" class="button" (click)="editMode(false)">
+          DISCARD
+        </button>
         <button type="button" class="button">SAVE</button>
       </div>
     </div>
@@ -20,7 +22,7 @@
     mat-stretch-tabs="false"
     mat-align-tabs="start"
     [class]="edit.editMode() ? 'header' : ''"
-    [selectedIndex]="activeTabIndex()"
+    [selectedIndex]="store.activeTabIndex()"
     (selectedTabChange)="onTabChanged($event)"
   >
     @for (item of tabs(); track $index) {
@@ -28,8 +30,13 @@
         <ng-template mat-tab-label>
           @if (edit.editMode() && currentTab() === item.id) {
             <div class="edit-tab-block">
-              <mat-icon [class]="$first ? 'deactivate-icon' : 'dashboard-icon'"
+              <mat-icon
+                [class]="$first ? 'deactivate-icon' : 'dashboard-icon'"
+                (click)="moveLeft($first)"
                 >arrow_back</mat-icon
+              >
+              <mat-icon class="dashboard-icon" (click)="modal.deleteTab()"
+                >delete</mat-icon
               >
               <div class="edit-tab">
                 {{ item.title }}
@@ -37,7 +44,9 @@
                   >create</mat-icon
                 >
               </div>
-              <mat-icon [class]="$last ? 'deactivate-icon' : 'dashboard-icon'"
+              <mat-icon
+                [class]="$last ? 'deactivate-icon' : 'dashboard-icon'"
+                (click)="moveRight($last)"
                 >arrow_forward</mat-icon
               >
             </div>
@@ -63,7 +72,7 @@
       mat-stretch-tabs="false"
       mat-align-tabs="start"
       [class]="edit.editMode() ? 'header' : ''"
-      [selectedIndex]="activeTabIndex()"
+      [selectedIndex]="store.activeTabIndex()"
       (selectedTabChange)="onTabChanged($event)"
     >
       <mat-tab

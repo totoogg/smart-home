@@ -1,24 +1,45 @@
 <div class="title">
-  <app-close />
-  <p>
-    Rename {{ title() }}
-    {{ component() ? "Dashboard" : "Tag" }}
-  </p>
+  <app-close (click)="handleClose.emit()" />
+  @if (create()) {
+    <p>Create New Tab</p>
+  } @else {
+    <p>
+      Rename {{ title() }}
+      {{ component() ? "Dashboard" : "Tag" }}
+    </p>
+  }
 </div>
-<input
-  #name
-  required
-  type="text"
-  class="input"
-  [defaultValue]="title()"
-  [placeholder]="title()"
-/>
+<form class="form" [formGroup]="modalForm" (ngSubmit)="onSubmit()">
+  <div class="field">
+    <div class="content">
+      <input
+        class="input"
+        required
+        formControlName="title"
+        type="text"
+        id="id"
+        [defaultValue]="create() ? '' : title()"
+        [placeholder]="create() ? 'Title' : title()"
+      />
+    </div>
+    <div class="error">
+      @if (
+        modalForm.controls["title"].errors?.["minlength"] &&
+        modalForm.controls.title.touched
+      ) {
+        <p>The title is too short</p>
+      }
+      @if (
+        modalForm.controls["title"].errors?.["maxlength"] &&
+        modalForm.controls.title.touched
+      ) {
+        <p>The title is too long</p>
+      }
+    </div>
+  </div>
+</form>
 <div class="content">
-  <button
-    type="button"
-    [class]="['button', 'ok']"
-    (click)="handleRename.emit(name.value)"
-  >
+  <button type="button" [class]="['button', 'ok']" (click)="onSubmit()">
     Save
   </button>
   <button type="button" class="button" (click)="handleClose.emit()">

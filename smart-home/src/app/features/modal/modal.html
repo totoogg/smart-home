@@ -13,8 +13,14 @@
           (handleSubmit)="dashboard.createDashboard($event)"
         />
       }
-      @if (modal.showModal() === "deleteDashboard") {
+      @if (
+        modal.showModal() === "deleteDashboard" ||
+        modal.showModal() === "deleteTab"
+      ) {
         <app-delete-dashboard
+          [deleteTab]="modal.showModal() === 'deleteTab'"
+          [titleTab]="store.currentTabTitle()"
+          [idTab]="store.currentTab()"
           [title]="store.currentDashboardTitle()"
           [id]="store.currentDashboardId()"
           (handleDelete)="deleteDashboard($event)"
@@ -23,9 +29,11 @@
       }
       @if (
         modal.showModal() === "renameDashboard" ||
-        modal.showModal() === "renameTab"
+        modal.showModal() === "renameTab" ||
+        modal.showModal() === "addTab"
       ) {
         <app-rename
+          [create]="modal.showModal() === 'addTab'"
           [component]="modal.showModal() === 'renameDashboard'"
           [title]="renameComponent()"
           (handleRename)="rename($event ?? '')"

@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 /* eslint-disable max-lines-per-function */
 import { Card, Dashboards, Data, Tab } from '../types/types';
 import { catchError, of, pipe, switchMap, tap } from 'rxjs';
@@ -26,6 +27,9 @@ type DashboardState = {
   idEditCard: string | null;
   isInitial: boolean;
   createDashboardId: string | null;
+  originDashboard: Dashboards | null;
+  originTabs: Data | null;
+  activeTabIndex: number | null;
 };
 
 const initialState: DashboardState = {
@@ -42,6 +46,9 @@ const initialState: DashboardState = {
   idEditCard: null,
   isInitial: true,
   createDashboardId: null,
+  originDashboard: null,
+  originTabs: null,
+  activeTabIndex: null,
 };
 
 export const Store = signalStore(
@@ -62,6 +69,68 @@ export const Store = signalStore(
     }),
   ),
   withMethods((store, apiService = inject(DataApi)) => ({
+    cancelEditDashboard(): void {
+      const originDashboard = store.originDashboard();
+      const originTabs = store.originTabs();
+      const dashboards = store
+        .dashboards()
+        .map((element) => {
+          if (element.id === store.currentDashboardId()) {
+            return originDashboard;
+          }
+          return element;
+        })
+        .filter((element): element is Dashboards => element !== null);
+
+      patchState(store, {
+        currentDashboardTitle: originDashboard?.title,
+        dashboards,
+        originTabs: null,
+        originDashboard: null,
+        dataTabs: originTabs,
+      });
+    },
+    editDashboard(): void {
+      const foundDashboard = store
+        .dashboards()
+        .find((element) => element.id === store.currentDashboardId());
+
+      const originDashboard: Dashboards = {
+        id: foundDashboard?.id ?? '',
+        title: foundDashboard?.title ?? '',
+        icon: foundDashboard?.icon ?? '',
+      };
+
+      const originTabs = structuredClone(store.dataTabs());
+      patchState(store, { originTabs, originDashboard });
+    },
+    addNewTab(name: string): void {
+      const tadId = name.toLocaleLowerCase().split(' ').join('-');
+      const tabs = structuredClone(store.dataTabs());
+      tabs?.tabs.push({
+        id: tadId,
+        title: name,
+        cards: [],
+      });
+
+      patchState(store, { dataTabs: tabs });
+    },
+    deleteTab(id: string | null): void {
+      const one = 1;
+      const zero = 0;
+      const tabs = structuredClone(store.dataTabs());
+      tabs?.tabs.splice(
+        tabs.tabs.findIndex((element) => element.id === id),
+        one,
+      );
+
+      patchState(store, {
+        dataTabs: tabs,
+        currentTabTitle: tabs?.tabs[zero].title,
+        currentTab: tabs?.tabs[zero].id,
+        activeTabIndex: zero,
+      });
+    },
     updateCreateDashboardId(id: string): void {
       patchState(store, { createDashboardId: id });
     },
@@ -70,6 +139,23 @@ export const Store = signalStore(
     },
     updateIsInitial(): void {
       patchState(store, { isInitial: false });
+    },
+    updateActiveTabIndex(index: number): void {
+      patchState(store, { activeTabIndex: index });
+    },
+    updateActiveTabIndexPlus(): void {
+      const one = 1;
+      const zero = 0;
+      patchState(store, {
+        activeTabIndex: store.activeTabIndex() ?? zero + one,
+      });
+    },
+    updateActiveTabIndexMinus(): void {
+      const one = 1;
+      const zero = 0;
+      patchState(store, {
+        activeTabIndex: store.activeTabIndex() ?? zero - one,
+      });
     },
     updateCurrentDashboardTittle(currentDashboardTitle: string | null): void {
       patchState(store, { currentDashboardTitle });
@@ -82,6 +168,68 @@ export const Store = signalStore(
     },
     updateCurrentTabTitle(currentTabTitle: string | null): void {
       patchState(store, { currentTabTitle });
+    },
+    setIsLoading(isLoading: boolean): void {
+      patchState(store, { loading: isLoading });
+    },
+    moveTabRight(): void {
+      const tabs = structuredClone(store.dataTabs());
+      if (!tabs?.tabs) return;
+
+      const FIRST_INDEX = 0;
+      const NEXT_INDEX = 1;
+      const AFTER_NEXT_INDEX = 2;
+
+      const index = tabs.tabs.findIndex(
+        (element) => element.id === store.currentTab(),
+      );
+
+      const result = [
+        ...tabs.tabs
+          .slice(FIRST_INDEX, index)
+          .map((element) => structuredClone(element)),
+        structuredClone(tabs.tabs[index + NEXT_INDEX]),
+        structuredClone(tabs.tabs[index]),
+        ...tabs.tabs
+          .slice(index + AFTER_NEXT_INDEX)
+          .map((element) => structuredClone(element)),
+      ];
+
+      patchState(store, { dataTabs: { ...tabs, tabs: result } });
+    },
+    moveTabLeft(): void {
+      const tabs = structuredClone(store.dataTabs());
+      if (!tabs?.tabs) return;
+
+      const FIRST_INDEX = 0;
+      const PREV_INDEX = 1;
+
+      const index = tabs.tabs.findIndex(
+        (element) => element.id === store.currentTab(),
+      );
+
+      const result = [
+        ...tabs.tabs
+          .slice(FIRST_INDEX, index - PREV_INDEX)
+          .map((element) => structuredClone(element)),
+        structuredClone(tabs.tabs[index]),
+        structuredClone(tabs.tabs[index - PREV_INDEX]),
+        ...tabs.tabs
+          .slice(index + PREV_INDEX)
+          .map((element) => structuredClone(element)),
+      ];
+
+      patchState(store, { dataTabs: { ...tabs, tabs: result } });
+    },
+    editCurrentTab(title: string | null): void {
+      const tabs = structuredClone(store.dataTabs());
+      const foundTab = tabs?.tabs.find(
+        (element: Tab) => element.id === store.currentTab(),
+      );
+      if (foundTab) {
+        foundTab.title = title ?? '';
+      }
+      patchState(store, { currentTabTitle: title, dataTabs: tabs });
     },
     getDevices: rxMethod(
       pipe(

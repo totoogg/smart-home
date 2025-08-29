@@ -9,22 +9,23 @@ import {
   tap,
 } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { Loading } from '../../services/loading';
 import { Profile } from '../../services/profile';
 import { Router } from '@angular/router';
+import { Store } from '../../state/dashboard-signal-store';
 import { TokenStorage } from './local-storage';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Auth {
+  store = inject(Store);
   readonly token = computed(this.computeToken.bind(this));
   readonly error = computed(this.computeError.bind(this));
 
   private readonly http = inject(HttpClient);
   private readonly local = inject(TokenStorage);
   private readonly router = inject(Router);
-  private readonly loading = inject(Loading);
+
   private readonly profile = inject(Profile);
 
   private readonly dataUrl = 'user/login';
@@ -38,7 +39,7 @@ export class Auth {
   }
 
   login(loginData: AuthTypes): Observable<AuthResponse> {
-    this.loading.setIsLoading(true);
+    this.store.setIsLoading(true);
     return this.http.post<AuthResponse>(this.dataUrl, loginData).pipe(
       tap((data: AuthResponse) => {
         this.setErrorStatus(null);
@@ -51,7 +52,7 @@ export class Auth {
         ),
       ),
       tap(() => {
-        this.loading.setIsLoading(false);
+        this.store.setIsLoading(false);
       }),
       switchMap((data) => this.profile.getProfile().pipe(map(() => data))),
     );
@@ -61,12 +62,12 @@ export class Auth {
     this.local.destroyToken();
     this.privateToken.set(null);
     await this.router.navigate(['/login']);
-    this.loading.setIsLoading(false);
+    this.store.setIsLoading(false);
   }
 
   async initialization(): Promise<void> {
     const token = this.local.getToken();
-    this.loading.setIsLoading(true);
+    this.store.setIsLoading(true);
 
     if (token) {
       this.privateToken.set(token);
@@ -74,7 +75,7 @@ export class Auth {
       await lastValueFrom(this.profile.getProfile());
     }
 
-    this.loading.setIsLoading(false);
+    this.store.setIsLoading(false);
   }
 
   private computeToken(): string {

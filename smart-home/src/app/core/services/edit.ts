@@ -7,19 +7,19 @@ export class Edit {
   readonly editMode = signal<boolean>(false);
   readonly editCard = signal<string>('');
 
-  openEditMode() {
+  openEditMode(): void {
     this.editMode.set(true);
   }
 
-  closeEditMode() {
+  closeEditMode(): void {
     this.editMode.set(false);
   }
 
-  closeEditCard() {
+  closeEditCard(): void {
     this.editCard.set('');
   }
 
-  openEditCard(id: string) {
+  openEditCard(id: string): void {
     this.editCard.set(id);
   }
 }

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Edit } from '../services/edit';
 import { Sidebar } from './sidebar/sidebar';
 
 @Component({
@@ -8,4 +9,6 @@ import { Sidebar } from './sidebar/sidebar';
   styleUrl: './layout.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Layout {}
+export class Layout {
+  edit = inject(Edit);
+}

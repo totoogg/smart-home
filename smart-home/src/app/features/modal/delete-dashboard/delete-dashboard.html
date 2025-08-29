@@ -1,13 +1,16 @@
 <div class="title">
   <app-close (click)="handleClose.emit()" />
-  <p>Delete {{ title() }} Dashboard</p>
+  <p>
+    Delete {{ deleteTab() ? titleTab() : title() }}
+    {{ deleteTab() ? "Tab" : "Dashboard" }}
+  </p>
 </div>
 <p>Are you sure?</p>
 <div class="content">
   <button
     type="button"
     [class]="['button', 'ok']"
-    (click)="handleDelete.emit(id())"
+    (click)="handleDelete.emit(deleteTab() ? idTab() : id())"
   >
     Ok
   </button>

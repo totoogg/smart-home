@@ -6,13 +6,13 @@ import {
   inject,
   input,
   output,
-  signal,
 } from '@angular/core';
 import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 import type { Tab, TabParameters } from '../../../core/types/types';
 import { Edit } from '../../../core/services/edit';
 import { MatIconModule } from '@angular/material/icon';
 import { Modal } from '../../../core/services/modal';
+import { Store } from '../../../core/state/dashboard-signal-store';
 
 @Component({
   selector: 'app-header',
@@ -24,26 +24,25 @@ import { Modal } from '../../../core/services/modal';
 export class Header {
   modal = inject(Modal);
   edit = inject(Edit);
+  store = inject(Store);
   readonly currentTab = input<string | null>(null);
   readonly currentDashboardTitle = input<string | null>(null);
   readonly tabs = input.required<Tab[]>();
   readonly handleTabClick = output<TabParameters>();
 
-  readonly activeTabIndex = signal<number | null>(null);
-
   readonly tabIds = computed(this.computeTabIds.bind(this));
 
   constructor() {
     const zero = 0;
-    this.activeTabIndex.set(zero);
+    this.store.updateActiveTabIndex(zero);
     effect(() => {
       const tabs = this.tabs();
 
       if (
         tabs.length > zero &&
-        (this.activeTabIndex() ?? zero) >= tabs.length
+        (this.store.activeTabIndex() ?? zero) >= tabs.length
       ) {
-        this.activeTabIndex.set(zero);
+        this.store.updateActiveTabIndex(zero);
       }
     });
   }
@@ -63,14 +62,35 @@ export class Header {
   editMode(data: boolean): void {
     if (data) {
       this.edit.openEditMode();
+      this.store.editDashboard();
     } else {
       this.edit.closeEditMode();
+      this.store.cancelEditDashboard();
+    }
+  }
+
+  moveLeft(allow: boolean): void {
+    if (!allow) {
+      this.store.moveTabLeft();
+      this.store.updateActiveTabIndexMinus();
+    }
+  }
+
+  moveRight(allow: boolean): void {
+    if (!allow) {
+      this.store.moveTabRight();
+      this.store.updateActiveTabIndexPlus();
     }
   }
 
   createNewTab(event: MouseEvent): void {
     event.stopPropagation();
-    console.log('create Tab');
+    this.modal.addTab();
+  }
+
+  deleteTab(event: MouseEvent): void {
+    event.stopPropagation();
+    this.modal.deleteTab();
   }
 
   private computeTabIds(): string[] {

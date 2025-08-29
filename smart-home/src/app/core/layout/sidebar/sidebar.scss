@@ -1,6 +1,15 @@
 :host {
   position: relative;
 
+  .edit {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background-color: var(--color100);
+    width: 360px;
+    z-index: 100;
+  }
+
   .sidebar-btn {
     position: absolute;
     top: 10px;

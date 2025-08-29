@@ -70,9 +70,10 @@ export class AddDashboard {
     if (this.dashboardForm.valid) {
       this.handleSubmit.emit({
         icon: icon ?? '',
-        id: id ?? '',
+        id: (id ?? '').toLocaleLowerCase(),
         title: title ?? '',
       });
+      this.store.updateCreateDashboardId('');
       this.handleClose.emit();
     }
   }

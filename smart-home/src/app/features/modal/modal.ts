@@ -43,15 +43,27 @@ export class Modal {
   }
 
   deleteDashboard(id: string | null): void {
-    this.dashboard.deleteDashboard(id);
+    if (this.modal.showModal() === 'deleteDashboard') {
+      this.dashboard.deleteDashboard(id);
+    } else {
+      this.store.deleteTab(id);
+    }
+
     this.modal.close();
   }
 
-  rename(e: string): void {
+  rename(name: string): void {
     if (this.modal.showModal() === 'renameDashboard') {
-      console.log('renameDashboard', e);
+      this.store.updateCurrentDashboardTittle(name);
+    } else if (this.modal.showModal() === 'addTab') {
+      this.store.addNewTab(name);
     } else {
-      console.log('renameTab', e);
+      this.store.editCurrentTab(name);
     }
+    this.modal.close();
+  }
+
+  saveTab(name: string) {
+    console.log(name);
   }
 }

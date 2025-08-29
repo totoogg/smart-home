@@ -3,10 +3,12 @@ import {
   Component,
   HostBinding,
   inject,
+  input,
   signal,
   viewChild,
 } from '@angular/core';
 import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
+import { AddDashboard } from './add-dashboard/add-dashboard';
 import { Auth } from './auth/auth';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatButtonModule } from '@angular/material/button';
@@ -16,7 +18,6 @@ import { NavList } from './nav-list/nav-list';
 import { Title } from '../../../shared/components/title/title';
 import { map } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { AddDashboard } from './add-dashboard/add-dashboard';
 
 @Component({
   selector: 'app-sidebar',
@@ -35,6 +36,7 @@ import { AddDashboard } from './add-dashboard/add-dashboard';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Sidebar {
+  readonly edit = input();
   readonly content = viewChild.required<MatDrawer>('drawer');
   readonly hidden = signal(false);
   readonly breakpointObserver = inject(BreakpointObserver);

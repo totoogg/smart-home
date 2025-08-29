@@ -68,4 +68,12 @@
       }
     }
   }
+
+  .error {
+    height: 30px;
+    color: var(--color1200);
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
 }

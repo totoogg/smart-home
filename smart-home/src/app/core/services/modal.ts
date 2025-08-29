@@ -30,6 +30,14 @@ export class Modal {
     this.showModal.set('entitiesConfiguration');
   }
 
+  addTab(): void {
+    this.showModal.set('addTab');
+  }
+
+  deleteTab(): void {
+    this.showModal.set('deleteTab');
+  }
+
   close(): void {
     this.showModal.set('');
   }
