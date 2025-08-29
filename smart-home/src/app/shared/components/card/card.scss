@@ -112,4 +112,13 @@
     height: 40px;
     font-size: 3rem;
   }
+
+  .inactive {
+    color: var(--color700);
+    cursor: default;
+
+    &:hover {
+      color: var(--color700);
+    }
+  }
 }

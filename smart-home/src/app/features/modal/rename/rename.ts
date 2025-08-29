@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  effect,
   inject,
   input,
   output,
@@ -31,7 +32,7 @@ export class Rename {
 
   modalForm = this.formBuilder.group({
     title: [
-      '',
+      this.create() ? '' : this.title(),
       [
         Validators.required,
         Validators.maxLength(this.maxLength),
@@ -39,6 +40,13 @@ export class Rename {
       ],
     ],
   });
+
+  constructor() {
+    effect(() => {
+      const titleValue = this.create() ? '' : this.title();
+      this.modalForm.controls.title.setValue(titleValue ?? '');
+    });
+  }
 
   onSubmit(): void {
     const { title } = this.modalForm.value;

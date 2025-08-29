@@ -32,10 +32,20 @@
 
 @if (edit()) {
   <div class="edit">
-    <button type="button" class="button">EDIT</button>
-    <mat-icon class="icon">remove</mat-icon>
+    <button
+      type="button"
+      class="button"
+      (click)="editCard.emit(card()?.id || '0')"
+    >
+      EDIT
+    </button>
+    <mat-icon class="icon" [class.inactive]="first()" (click)="moveCardMinus()"
+      >remove</mat-icon
+    >
     <div class="circus">{{ index() }}</div>
-    <mat-icon class="icon">add</mat-icon>
+    <mat-icon class="icon" [class.inactive]="last()" (click)="moveCardPlus()"
+      >add</mat-icon
+    >
     <mat-icon class="icon" (click)="editCard.emit(card()?.id || '0')"
       >more_vert</mat-icon
     >

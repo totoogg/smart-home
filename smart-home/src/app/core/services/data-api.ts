@@ -36,4 +36,14 @@ export class DataApi {
   deleteDashboard(id: string): Observable<unknown> {
     return this.http.delete<unknown>(`${this.dataUrl}/${id}`);
   }
+
+  saveDashboard(dashboard: string, data: Data | null): Observable<Data> {
+    return this.http.put<Data>(`${this.dataUrl}/${dashboard}`, data);
+  }
+
+  /*   ToggleDevice(deviceId: string, newState: boolean): Observable<DeviceItem> {
+    return this.http.patch<DeviceItem>(`${this.apiUrl}/devices/${deviceId}`, {
+      state: newState,
+    });
+  } */
 }

@@ -28,8 +28,12 @@ import { Toggle } from '../toggle/toggle';
 export class Card {
   readonly card = input<CardType | undefined>();
   readonly edit = input<boolean | undefined>();
+  readonly first = input<boolean>(false);
+  readonly last = input<boolean>(false);
   readonly index = input<number | undefined>();
   readonly editCard = output<string>();
+  readonly moveMinus = output<string>();
+  readonly movePlus = output<string>();
   readonly toggleCardDevice = output<ToggleCardDevice>();
   readonly toggleGroupDevice = output<ToggleGroupDevice>();
 
@@ -60,6 +64,22 @@ export class Card {
 
   updateGroup(toggle: boolean): void {
     this.toggleGroupDevice.emit({ id: this.card()?.id ?? '', toggle });
+  }
+
+  moveCardMinus(): void {
+    const isFirst = this.first();
+    if (!isFirst) {
+      const cardId = this.card()?.id;
+      this.moveMinus.emit(cardId ?? '0');
+    }
+  }
+
+  moveCardPlus(): void {
+    const isLast = this.last();
+    if (!isLast) {
+      const cardId = this.card()?.id;
+      this.movePlus.emit(cardId ?? '0');
+    }
   }
 
   private computeLayout(): string {

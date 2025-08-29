@@ -11,6 +11,7 @@ import {
   withState,
 } from '@ngrx/signals';
 import { DataApi } from '../services/data-api';
+import { Edit } from '../services/edit';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 
 type DashboardState = {
@@ -68,7 +69,7 @@ export const Store = signalStore(
       ),
     }),
   ),
-  withMethods((store, apiService = inject(DataApi)) => ({
+  withMethods((store, apiService = inject(DataApi), edit = inject(Edit)) => ({
     cancelEditDashboard(): void {
       const originDashboard = store.originDashboard();
       const originTabs = store.originTabs();
@@ -197,6 +198,77 @@ export const Store = signalStore(
 
       patchState(store, { dataTabs: { ...tabs, tabs: result } });
     },
+    moveCardPlus(id: string): void {
+      const tabs = structuredClone(store.dataTabs());
+      if (!tabs?.tabs) return;
+
+      const FIRST_INDEX = 0;
+      const NEXT_INDEX = 1;
+      const AFTER_NEXT_INDEX = 2;
+
+      const currentTab = tabs.tabs.find(
+        (element: Tab) => element.id === store.currentTab(),
+      );
+
+      if (!currentTab?.cards) return;
+
+      const index =
+        currentTab.cards.findIndex((element) => element.id === id) ||
+        FIRST_INDEX;
+
+      currentTab.cards = [
+        ...currentTab.cards
+          .slice(FIRST_INDEX, index)
+          .map((element) => structuredClone(element)),
+        structuredClone(currentTab.cards[index + NEXT_INDEX]),
+        structuredClone(currentTab.cards[index]),
+        ...currentTab.cards
+          .slice(index + AFTER_NEXT_INDEX)
+          .map((element) => structuredClone(element)),
+      ];
+
+      patchState(store, { dataTabs: tabs });
+    },
+    moveCardMinus(id: string): void {
+      const tabs = structuredClone(store.dataTabs());
+      if (!tabs?.tabs) return;
+
+      const FIRST_INDEX = 0;
+      const PREV_INDEX = 1;
+
+      const currentTab = tabs.tabs.find(
+        (element: Tab) => element.id === store.currentTab(),
+      );
+
+      if (!currentTab?.cards) return;
+
+      const index =
+        currentTab.cards.findIndex((element) => element.id === id) ||
+        FIRST_INDEX;
+
+      currentTab.cards = [
+        ...currentTab.cards
+          .slice(FIRST_INDEX, index - PREV_INDEX)
+          .map((element) => structuredClone(element)),
+        structuredClone(currentTab.cards[index]),
+        structuredClone(currentTab.cards[index - PREV_INDEX]),
+        ...currentTab.cards
+          .slice(index + PREV_INDEX)
+          .map((element) => structuredClone(element)),
+      ];
+
+      patchState(store, { dataTabs: tabs });
+    },
+    editCurrentTab(title: string | null): void {
+      const tabs = structuredClone(store.dataTabs());
+      const foundTab = tabs?.tabs.find(
+        (element: Tab) => element.id === store.currentTab(),
+      );
+      if (foundTab) {
+        foundTab.title = title ?? '';
+      }
+      patchState(store, { currentTabTitle: title, dataTabs: tabs });
+    },
     moveTabLeft(): void {
       const tabs = structuredClone(store.dataTabs());
       if (!tabs?.tabs) return;
@@ -220,16 +292,6 @@ export const Store = signalStore(
       ];
 
       patchState(store, { dataTabs: { ...tabs, tabs: result } });
-    },
-    editCurrentTab(title: string | null): void {
-      const tabs = structuredClone(store.dataTabs());
-      const foundTab = tabs?.tabs.find(
-        (element: Tab) => element.id === store.currentTab(),
-      );
-      if (foundTab) {
-        foundTab.title = title ?? '';
-      }
-      patchState(store, { currentTabTitle: title, dataTabs: tabs });
     },
     getDevices: rxMethod(
       pipe(
@@ -383,6 +445,34 @@ export const Store = signalStore(
               return of(null);
             }),
           ),
+        ),
+      ),
+    ),
+    saveEditData: rxMethod(
+      pipe(
+        tap(() => {
+          patchState(store, { loading: true });
+        }),
+        switchMap(() =>
+          apiService
+            .saveDashboard(store.currentDashboardId() ?? '0', store.dataTabs())
+            .pipe(
+              tap(() => {
+                edit.closeEditMode();
+
+                patchState(store, {
+                  originDashboard: null,
+                  originTabs: null,
+                  loading: false,
+                });
+              }),
+              catchError((error: unknown) => {
+                const errorMessage =
+                  error instanceof Error ? error.message : 'Unknown error';
+                patchState(store, { error: errorMessage, loading: false });
+                return of(null);
+              }),
+            ),
         ),
       ),
     ),

@@ -1,11 +1,15 @@
 @for (item of currentCards(); track $index) {
   <app-card
     [index]="$index + 1"
+    [first]="$first"
+    [last]="$last"
     [edit]="edit.editMode()"
     [card]="item"
     (toggleCardDevice)="toggleCardDevice($event)"
     (toggleGroupDevice)="toggleGroupDevice($event)"
     (editCard)="editCard($event)"
+    (moveMinus)="moveMinus($event)"
+    (movePlus)="movePlus($event)"
   />
 } @empty {
   <p class="empty">Empty. Create a card.</p>

@@ -12,11 +12,11 @@ import {
   input,
 } from '@angular/core';
 import { Card } from '../../../shared/components/card/card';
+import { DashboardState } from '../../../core/services/dashboard-state';
 import { Edit } from '../../../core/services/edit';
 import { MatIconModule } from '@angular/material/icon';
 import { Modal } from '../../../core/services/modal';
 import { Store } from '../../../core/state/dashboard-signal-store';
-import { DashboardState } from '../../../core/services/dashboard-state';
 
 @Component({
   selector: 'app-card-list',
@@ -46,6 +46,14 @@ export class CardList {
   editCard(id: string): void {
     this.modal.entitiesConfiguration();
     this.store.openEditCard(id);
+  }
+
+  moveMinus(id: string): void {
+    this.store.moveCardMinus(id);
+  }
+
+  movePlus(id: string): void {
+    this.store.moveCardPlus(id);
   }
 
   private computeCurrentCards(): CardType[] {
