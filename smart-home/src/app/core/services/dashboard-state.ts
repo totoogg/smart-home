@@ -40,12 +40,6 @@ export class DashboardState {
   }
 
   //----------------------------------------
-  async getDevices(): Promise<Card[]> {
-    const devices = await lastValueFrom(this.apiService.getDevices());
-    this.editDevices.set(devices);
-
-    return devices;
-  }
 
   //-----------------------------------------
   async getTabById(id: string): Promise<Data> {

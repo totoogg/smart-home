@@ -1,3 +1,4 @@
+import { Card, ItemDevice, SaveDevice } from '../../../core/types/types';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -9,69 +10,103 @@ import {
 import {
   FormArray,
   FormControl,
+  FormsModule,
   NonNullableFormBuilder,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { Card } from '../../../core/types/types';
 import { Close } from '../../../shared/components/close/close';
 import { MatIconModule } from '@angular/material/icon';
 import { Store } from '../../../core/state/dashboard-signal-store';
 
 @Component({
   selector: 'app-entities',
-  imports: [MatIconModule, Close, ReactiveFormsModule],
+  imports: [MatIconModule, Close, ReactiveFormsModule, FormsModule],
   templateUrl: './entities.html',
   styleUrl: './entities.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Entities {
   readonly card = input<Card | null>();
-  readonly devices = input<Card[]>([]);
-  readonly handleSubmit = output();
+  readonly devices = input<ItemDevice[]>([]);
+  readonly handleSubmit = output<{
+    id: string;
+    title: string;
+    devices: SaveDevice[];
+  }>();
   readonly handleClose = output();
   readonly store = inject(Store);
-
+  selectedValue = '';
   readonly formBuilder = inject(NonNullableFormBuilder);
 
-  form = this.formBuilder.group({
-    id: [''],
-    devices: this.formBuilder.array([
-      this.formBuilder.control({ label: '', icon: '' }),
-    ]),
+  formEntities = this.formBuilder.group({
+    title: [''],
+    devices: this.formBuilder.array<SaveDevice[]>([]),
+    select: [''],
   });
 
   constructor() {
     this.store.getDevices(null);
 
     effect(() => {
-      for (const item of this.card()?.items ?? [])
-        this.form.controls.devices.push(
+      const card = this.card();
+
+      this.formEntities.controls.title.setValue(card?.title ?? '');
+
+      for (const item of card?.items ?? []) {
+        this.formEntities.controls.devices.push(
           this.formBuilder.control({
             label: item.label || '',
             icon: item.icon || '',
+            status: false,
+            id: item.id || '',
+            type: item.type || '',
           }),
         );
+      }
     });
   }
 
-  addDevice() {
-    this.form.controls.devices.push(
-      this.formBuilder.control({ label: '1', icon: '2' }),
-    );
+  onChange(event: Event): void {
+    const selectedValue = event.target;
+    if (selectedValue instanceof HTMLSelectElement) {
+      const { value } = selectedValue;
+
+      const device = this.store
+        .editDevices()
+        .find((element) => element.id === value);
+
+      if (!device) return;
+
+      this.formEntities.controls.devices.push(
+        this.formBuilder.control({
+          label: device.label,
+          icon: device.icon,
+          status: true,
+          id: device.id,
+          type: device.type,
+        }),
+      );
+      this.formEntities.get('select')?.setValue('');
+    }
   }
 
-  getFormsControls(): FormArray<FormControl<{ label: string; icon: string }>> {
-    return this.form.controls.devices;
+  getFormsControls(): FormArray<FormControl<SaveDevice>> {
+    return this.formEntities.controls.devices;
   }
 
-  onSubmit() {
-    // Const { icon, id, title } = this.dashboard.value;
-    // if (this.dashboard.valid) {
-    //   This.handleSubmit.emit({
-    //     icon: icon ?? '',
-    //     id: id ?? '',
-    //     title: title ?? '',
-    //   });
-    // }
+  delete(id: number): void {
+    this.formEntities.controls.devices.removeAt(id);
+
+    this.formEntities.updateValueAndValidity();
+  }
+
+  onSubmit(): void {
+    const { title, devices } = this.formEntities.value;
+
+    if (typeof title !== 'string' || !devices) {
+      return;
+    }
+
+    this.handleSubmit.emit({ id: this.card()?.id ?? '', title, devices });
   }
 }

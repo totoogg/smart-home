@@ -12,6 +12,7 @@ import { Entities } from './entities/entities';
 import { ModalAddDashboard } from '../../core/services/modal-add-dashboard';
 import { Modal as ModalService } from '../../core/services/modal';
 import { Rename } from './rename/rename';
+import { SaveDevice } from '../../core/types/types';
 import { Store } from '../../core/state/dashboard-signal-store';
 
 @Component({
@@ -80,6 +81,11 @@ export class Modal {
       }
     }
 
+    this.modal.close();
+  }
+
+  saveCard(event: { id: string; title: string; devices: SaveDevice[] }): void {
+    this.store.updateCard(event);
     this.modal.close();
   }
 

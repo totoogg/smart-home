@@ -1,6 +1,13 @@
 /* eslint-disable max-lines */
 /* eslint-disable max-lines-per-function */
-import { Card, Dashboards, Data, Tab } from '../types/types';
+import {
+  Card,
+  Dashboards,
+  Data,
+  ItemDevice,
+  SaveDevice,
+  Tab,
+} from '../types/types';
 import { catchError, of, pipe, switchMap, tap } from 'rxjs';
 import { computed, inject } from '@angular/core';
 import {
@@ -22,7 +29,7 @@ type DashboardState = {
   editMode: boolean;
   loading: boolean;
   error: string | null;
-  editDevices: Card[];
+  editDevices: ItemDevice[];
   currentTab: string | null;
   currentTabTitle: string | null;
   idEditCard: string | null;
@@ -149,6 +156,53 @@ export const Store = signalStore(
         currentTab: tabs?.tabs[zero].id,
         activeTabIndex: zero,
       });
+    },
+    updateCard(data: {
+      id: string;
+      title: string;
+      devices: SaveDevice[];
+    }): void {
+      const tabs = structuredClone(store.dataTabs());
+      const card = tabs?.tabs
+        .find((element) => element.id === store.currentTab())
+        ?.cards.find((element) => element.id === data.id);
+
+      if (card) {
+        card.title = data.title;
+        const oldDevices = new Set(
+          data.devices
+            .filter((element) => !element.status)
+            .map((element) => element.id),
+        );
+        const newDevices = data.devices
+          .filter((element) => element.status)
+          .map(
+            (element) =>
+              store
+                .editDevices()
+                .find((item: ItemDevice) => item.id === element.id) ?? element,
+          );
+        card.items = [
+          ...card.items.filter((element) => oldDevices.has(element.id)),
+          ...newDevices,
+        ];
+      }
+
+      patchState(store, { dataTabs: tabs });
+    },
+    deleteCard(id: string): void {
+      const ZERO = 0;
+      const ONE = 1;
+      const tabs = structuredClone(store.dataTabs());
+      const card = tabs?.tabs
+        .find((element) => element.id === store.currentTab())
+        ?.cards.findIndex((element) => element.id === id);
+
+      tabs?.tabs
+        .find((element) => element.id === store.currentTab())
+        ?.cards.splice(card ?? ZERO, ONE);
+
+      patchState(store, { dataTabs: tabs });
     },
     updateCreateDashboardId(id: string): void {
       patchState(store, { createDashboardId: id });

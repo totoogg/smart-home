@@ -36,6 +36,7 @@ export class Card {
   readonly movePlus = output<string>();
   readonly toggleCardDevice = output<ToggleCardDevice>();
   readonly toggleGroupDevice = output<ToggleGroupDevice>();
+  readonly delete = output<string>();
 
   readonly layout = computed(this.computeLayout.bind(this));
   readonly items = computed(this.computeItems.bind(this));

@@ -56,6 +56,10 @@ export class CardList {
     this.store.moveCardPlus(id);
   }
 
+  deleteCard(id: string): void {
+    this.store.deleteCard(id);
+  }
+
   private computeCurrentCards(): CardType[] {
     return (
       this.tabs()?.find((tab) => tab.id === this.currentTub())?.cards ?? []

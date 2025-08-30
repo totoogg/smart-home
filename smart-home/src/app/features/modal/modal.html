@@ -51,6 +51,7 @@
           [card]="store.editCard()"
           [devices]="store.editDevices()"
           (handleClose)="modal.close()"
+          (handleSubmit)="saveCard($event)"
         />
       }
     </div>

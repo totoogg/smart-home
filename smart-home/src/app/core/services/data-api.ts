@@ -1,4 +1,4 @@
-import { Card, Dashboards, Data } from '../types/types';
+import { Dashboards, Data, ItemDevice } from '../types/types';
 import { Injectable, inject } from '@angular/core';
 import { Observable, retry } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
@@ -19,8 +19,8 @@ export class DataApi {
       .pipe(retry(this.retryCount));
   }
 
-  getDevices(): Observable<Card[]> {
-    return this.http.get<Card[]>(`devices`).pipe(retry(this.retryCount));
+  getDevices(): Observable<ItemDevice[]> {
+    return this.http.get<ItemDevice[]>(`devices`).pipe(retry(this.retryCount));
   }
 
   createDashboard(dashboard: Omit<Dashboards, 'tabs'>): Observable<Dashboards> {

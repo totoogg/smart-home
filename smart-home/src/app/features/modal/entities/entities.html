@@ -3,37 +3,46 @@
   <p>Entities card configuration</p>
 </div>
 
-<p>Entities</p>
-
-<form class="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+<form class="form" [formGroup]="formEntities" (ngSubmit)="onSubmit()">
   <div class="field">
     <div class="content">
       <label for="id">Title</label
       ><input
         class="input"
         required
-        formControlName="id"
-        placeholder="ID"
+        formControlName="title"
+        placeholder="Title"
         type="text"
         id="id"
       />
     </div>
   </div>
 
-  <div formArrayName="devices">
+  <p class="entities-title">Entities</p>
+  <div formArrayName="devices" class="entities">
     @for (devices of getFormsControls()["controls"]; track $index) {
-      <p>{{ devices.getRawValue().label }}</p>
+      <div class="entity">
+        <mat-icon class="icon">{{ devices.getRawValue().icon }}</mat-icon>
+        <p class="entity-label">{{ devices.getRawValue().label }}</p>
+        <app-close (click)="delete($index)" />
+      </div>
     }
   </div>
 
-  <button type="button" (click)="addDevice()">add</button>
-
-  <button
-    class="button"
-    type="button"
-    [disabled]="!form.valid"
-    (click)="onSubmit()"
+  <select
+    class="select"
+    name="select"
+    id="select"
+    formControlName="select"
+    (change)="onChange($event)"
   >
-    Save
-  </button>
+    <option value="" defaultSelected>Select an entity</option>
+    @for (item of store.editDevices(); track item.id + $index) {
+      <option class="option" [value]="item.id">
+        {{ item.label }}
+      </option>
+    }
+  </select>
+
+  <button class="button" type="button" (click)="onSubmit()">Save</button>
 </form>

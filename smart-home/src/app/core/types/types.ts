@@ -16,11 +16,16 @@ export type Card = {
 };
 
 export type Item = {
+  id: string;
   type: string;
   icon: string;
   label: string;
   value?: Value;
   state?: boolean;
+};
+
+export type ItemDevice = Item & {
+  id: string;
 };
 
 export type Value = {
@@ -48,4 +53,12 @@ export type Dashboards = {
 export type TabParameters = {
   id: string;
   title: string;
+};
+
+export type SaveDevice = {
+  id: string;
+  label: string;
+  icon: string;
+  status: boolean;
+  type: string;
 };
