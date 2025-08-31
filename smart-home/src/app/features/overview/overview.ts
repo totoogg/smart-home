@@ -23,6 +23,7 @@ import { map } from 'rxjs';
 })
 export class Overview {
   store = inject(Store);
+
   router = inject(Router);
   activeRoute = inject(ActivatedRoute);
   edit = inject(Edit);

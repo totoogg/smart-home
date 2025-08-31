@@ -17,6 +17,7 @@ import { Store } from '../../../core/state/dashboard-signal-store';
 @Component({
   selector: 'app-header',
   imports: [MatTabsModule, MatIconModule],
+
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,6 +28,7 @@ export class Header {
   store = inject(Store);
   readonly currentTab = input<string | null>(null);
   readonly currentDashboardTitle = input<string | null>(null);
+
   readonly tabs = input.required<Tab[]>();
   readonly handleTabClick = output<TabParameters>();
 

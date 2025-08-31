@@ -22,6 +22,7 @@ export class Profile {
     return this.http.get<ProfileData>(this.dataUrl).pipe(
       tap((data: ProfileData) => {
         this.privateData.set(data);
+
         this.store.setIsLoading(false);
       }),
     );

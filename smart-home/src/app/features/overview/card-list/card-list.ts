@@ -28,6 +28,7 @@ export class CardList {
   store = inject(Store);
   edit = inject(Edit);
   modal = inject(Modal);
+
   readonly tabs = input<Tab[] | undefined>([]);
   readonly currentTub = input<string | undefined>('');
 

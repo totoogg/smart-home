@@ -19,6 +19,7 @@ import { TokenStorage } from './local-storage';
 })
 export class Auth {
   store = inject(Store);
+
   readonly token = computed(this.computeToken.bind(this));
   readonly error = computed(this.computeError.bind(this));
 
