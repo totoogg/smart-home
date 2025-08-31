@@ -57,7 +57,7 @@ export class Card {
     this.toggleCardDevice.emit({
       id: this.card()?.id ?? '',
       devices: {
-        label: this.devices()[index]?.label,
+        id: this.devices()[index]?.id,
         state: !(this.devices()[index]?.state ?? false),
       },
     });

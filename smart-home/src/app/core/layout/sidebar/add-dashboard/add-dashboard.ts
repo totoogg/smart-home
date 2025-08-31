@@ -12,7 +12,7 @@ import { Modal } from '../../../services/modal';
 export class AddDashboard {
   modal = inject(Modal);
 
-  addDashboard() {
+  addDashboard(): void {
     this.modal.showAddDashboard();
   }
 }

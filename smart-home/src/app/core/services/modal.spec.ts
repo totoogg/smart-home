@@ -1,9 +1,8 @@
+import { Modal } from './modal';
 import { TestBed } from '@angular/core/testing';
 
-import { Modal } from './modal';
-
 describe('Modal', () => {
-  let service: Modal;
+  let service: Modal = TestBed.createComponent(Modal).componentInstance;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

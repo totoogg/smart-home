@@ -1,4 +1,4 @@
-import { Dashboards, Data, ItemDevice } from '../types/types';
+import { Dashboards, Data, Item, ItemDevice } from '../types/types';
 import { Injectable, inject } from '@angular/core';
 import { Observable, retry } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
@@ -41,9 +41,9 @@ export class DataApi {
     return this.http.put<Data>(`${this.dataUrl}/${dashboard}`, data);
   }
 
-  /*   ToggleDevice(deviceId: string, newState: boolean): Observable<DeviceItem> {
-    return this.http.patch<DeviceItem>(`${this.apiUrl}/devices/${deviceId}`, {
+  toggleDevice(deviceId: string, newState: boolean): Observable<Item> {
+    return this.http.patch<Item>(`devices/${deviceId}`, {
       state: newState,
     });
-  } */
+  }
 }

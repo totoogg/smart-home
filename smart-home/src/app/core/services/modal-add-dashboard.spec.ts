@@ -1,9 +1,9 @@
+import { ModalAddDashboard } from './modal-add-dashboard';
 import { TestBed } from '@angular/core/testing';
 
-import { ModalAddDashboard } from './modal-add-dashboard';
-
 describe('ModalAddDashboard', () => {
-  let service: ModalAddDashboard;
+  let service: ModalAddDashboard =
+    TestBed.createComponent(ModalAddDashboard).componentInstance;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

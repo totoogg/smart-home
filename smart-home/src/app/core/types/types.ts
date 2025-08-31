@@ -33,7 +33,7 @@ export type Value = {
   unit: string;
 };
 
-export type ToggleDevice = { label: string; state: boolean | undefined };
+export type ToggleDevice = { id: string; state: boolean | undefined };
 
 export type ToggleCardDevice = { id: string; devices: ToggleDevice };
 

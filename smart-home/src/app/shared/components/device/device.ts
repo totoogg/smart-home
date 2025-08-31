@@ -31,7 +31,7 @@ export class Device {
 
   toggleDevice(toggle: boolean): void {
     this.id.emit({
-      label: this.data()?.label ?? '',
+      id: this.data()?.id ?? '',
       state: toggle,
     });
   }

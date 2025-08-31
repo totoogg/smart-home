@@ -1,9 +1,8 @@
+import { Edit } from './edit';
 import { TestBed } from '@angular/core/testing';
 
-import { Edit } from './edit';
-
 describe('Edit', () => {
-  let service: Edit;
+  let service: Edit = TestBed.createComponent(Edit).componentInstance;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

@@ -1,3 +1,8 @@
-<div class="content" (click)="addDashboard()">
+<div
+  class="content"
+  tabindex="0"
+  (click)="addDashboard()"
+  (keyup.enter)="addDashboard()"
+>
   <mat-icon class="icon">add</mat-icon><span>Add Dashboard</span>
 </div>

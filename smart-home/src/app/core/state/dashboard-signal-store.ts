@@ -4,11 +4,12 @@ import {
   Card,
   Dashboards,
   Data,
+  Item,
   ItemDevice,
   SaveDevice,
   Tab,
 } from '../types/types';
-import { catchError, of, pipe, switchMap, tap } from 'rxjs';
+import { catchError, concatMap, of, pipe, switchMap, tap } from 'rxjs';
 import { computed, inject } from '@angular/core';
 import {
   patchState,
@@ -77,6 +78,19 @@ export const Store = signalStore(
     }),
   ),
   withMethods((store, apiService = inject(DataApi), edit = inject(Edit)) => ({
+    toggleDevices(id: string, state: boolean): void {
+      const tabs = structuredClone(store.dataTabs());
+      const device = tabs?.tabs
+        .flatMap((tab: Tab) => tab.cards)
+        .flatMap((card: Card) => card.items)
+        .find((item: Item) => item.id === id);
+
+      if (device) {
+        device.state = state;
+      }
+
+      patchState(store, { dataTabs: tabs });
+    },
     cancelEditDashboard(): void {
       const originDashboard = store.originDashboard();
       const originTabs = store.originTabs();
@@ -545,6 +559,30 @@ export const Store = signalStore(
                 return of(null);
               }),
             ),
+        ),
+      ),
+    ),
+    toggleDeviceServer: rxMethod<{ id: string; state: boolean }>(
+      pipe(
+        concatMap((data) =>
+          apiService.toggleDevice(data.id, data.state).pipe(
+            catchError((error: unknown) => {
+              const errorMessage =
+                error instanceof Error ? error.message : 'Unknown error';
+              const tabs = structuredClone(store.dataTabs());
+              const device = tabs?.tabs
+                .flatMap((tab: Tab) => tab.cards)
+                .flatMap((card: Card) => card.items)
+                .find((item: Item) => item.id === data.id);
+
+              if (device) {
+                device.state = !data.state;
+              }
+
+              patchState(store, { error: errorMessage, dataTabs: tabs });
+              return of(null);
+            }),
+          ),
         ),
       ),
     ),

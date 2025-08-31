@@ -5,8 +5,8 @@ import {
   input,
 } from '@angular/core';
 import { FormatSensorPipe } from '../../pipes/format-sensor-pipe';
-import { MatIconModule } from '@angular/material/icon';
 import { Item } from '../../../core/types/types';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-sensor',
