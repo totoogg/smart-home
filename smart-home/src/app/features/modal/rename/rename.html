@@ -1,15 +1,20 @@
 <div class="title">
   <app-close (click)="handleClose.emit()" />
-  @if (create()) {
+  @let isCreate = create();
+  @let currentTitle = title();
+  @let isComponent = component();
+
+  @if (isCreate) {
     <p>Create New Tab</p>
   } @else {
     <p>
-      Rename {{ title() }}
-      {{ component() ? "Dashboard" : "Tag" }}
+      Rename {{ currentTitle }}
+      {{ isComponent ? "Dashboard" : "Tag" }}
     </p>
   }
 </div>
-<form class="form" [formGroup]="modalForm" (ngSubmit)="onSubmit()">
+
+<form class="form" [formGroup]="modalForm">
   <div class="field">
     <div class="content">
       <input
@@ -17,32 +22,33 @@
         required
         formControlName="title"
         type="text"
-        id="id"
-        [defaultValue]="create() ? '' : title()"
-        [placeholder]="create() ? 'Title' : title()"
+        id="title"
+        [placeholder]="isCreate ? 'Title' : currentTitle"
       />
     </div>
     <div class="error">
-      @if (
-        modalForm.controls["title"].errors?.["minlength"] &&
-        modalForm.controls.title.touched
-      ) {
-        <p>The title is too short</p>
-      }
-      @if (
-        modalForm.controls["title"].errors?.["maxlength"] &&
-        modalForm.controls.title.touched
-      ) {
-        <p>The title is too long</p>
+      @let titleControl = modalForm.controls.title;
+      @let titleErrors = titleControl.errors;
+      @let titleTouched = titleControl.touched;
+
+      @if (titleTouched) {
+        @if (titleErrors?.["required"]) {
+          <p>Please enter a title</p>
+        }
+        @if (titleErrors?.["minlength"]) {
+          <p>The title is too short</p>
+        }
+        @if (titleErrors?.["maxlength"]) {
+          <p>The title is too long</p>
+        }
       }
     </div>
   </div>
+
+  <div class="content">
+    <button type="submit" class="button ok">Save</button>
+    <button type="button" class="button" (click)="handleClose.emit()">
+      Cancel
+    </button>
+  </div>
 </form>
-<div class="content">
-  <button type="button" [class]="['button', 'ok']" (click)="onSubmit()">
-    Save
-  </button>
-  <button type="button" class="button" (click)="handleClose.emit()">
-    Cancel
-  </button>
-</div>

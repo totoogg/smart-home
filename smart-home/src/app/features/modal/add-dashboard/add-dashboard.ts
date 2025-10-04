@@ -8,10 +8,13 @@ import {
 import {
   ChangeDetectionStrategy,
   Component,
+  OnDestroy,
+  OnInit,
   inject,
   input,
   output,
 } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
 import { Close } from '../../../shared/components/close/close';
 import { MatIconModule } from '@angular/material/icon';
 import { ModalDashboard } from '../../../core/types/modal';
@@ -24,7 +27,7 @@ import { Store } from '../../../core/state/dashboard-signal-store';
   styleUrl: './add-dashboard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AddDashboard {
+export class AddDashboard implements OnInit, OnDestroy {
   readonly icons = input<{ icon: string; name: string }[]>([]);
   readonly handleSubmit = output<ModalDashboard>();
   readonly handleClose = output();
@@ -41,7 +44,7 @@ export class AddDashboard {
         Validators.required,
         Validators.maxLength(this.maxLengthId),
         Validators.minLength(this.minLength),
-        this.validatorId.bind(this),
+        this.idUniqueValidator.bind(this),
       ],
     ],
     title: [
@@ -55,26 +58,77 @@ export class AddDashboard {
     icon: ['', Validators.required],
   });
 
-  validatorId(control: AbstractControl): ValidationErrors | null {
-    const id = typeof control.value === 'string' ? control.value : '';
-    this.store.updateCreateDashboardId(id.toLocaleLowerCase());
+  private readonly destroy$ = new Subject<void>();
+  private readonly EMPTY_LENGTH = 0;
 
-    if (!this.store.uniqueDashboard()) {
-      return null;
-    }
-    return { idValidator: true };
+  ngOnInit(): void {
+    this.dashboardForm.controls.id.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((id) => {
+        this.store.updateCreateDashboardId(id.toLowerCase());
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+    this.store.updateCreateDashboardId('');
   }
 
   onSubmit(): void {
-    const { icon, id, title } = this.dashboardForm.value;
     if (this.dashboardForm.valid) {
+      const formValue = this.dashboardForm.getRawValue();
+
       this.handleSubmit.emit({
-        icon: icon ?? '',
-        id: (id ?? '').toLocaleLowerCase(),
-        title: title ?? '',
+        icon: formValue.icon,
+        id: formValue.id.toLowerCase(),
+        title: formValue.title,
       });
-      this.store.updateCreateDashboardId('');
+
       this.handleClose.emit();
     }
+  }
+
+  getFieldError(fieldName: 'id' | 'title' | 'icon'): string {
+    const { touched, errors, value } = this.dashboardForm.controls[fieldName];
+    if (!touched) return '';
+
+    if (!errors) return '';
+
+    if (value.length === this.EMPTY_LENGTH) {
+      return `Please enter a ${fieldName}`;
+    }
+    if (Boolean(errors['minlength'])) {
+      return `The ${fieldName} is too short`;
+    }
+    if (Boolean(errors['maxlength'])) {
+      return `The ${fieldName} is too long`;
+    }
+    if (Boolean(errors['idNotUnique']) && value) {
+      return 'The id is not unique';
+    }
+    return '';
+  }
+
+  getIconError(): string {
+    const control = this.dashboardForm.controls.icon;
+    return control.touched && control.value.length === this.EMPTY_LENGTH
+      ? 'Please select icon'
+      : '';
+  }
+
+  private idUniqueValidator(control: AbstractControl): ValidationErrors | null {
+    const id =
+      typeof control.value === 'string' ? control.value.toLowerCase() : '';
+
+    if (!id) {
+      return null;
+    }
+
+    if (this.store.uniqueDashboard()) {
+      return { idNotUnique: true };
+    }
+
+    return null;
   }
 }

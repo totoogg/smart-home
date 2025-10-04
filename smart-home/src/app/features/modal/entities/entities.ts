@@ -2,7 +2,8 @@ import { Card, ItemDevice, SaveDevice } from '../../../core/types/types';
 import {
   ChangeDetectionStrategy,
   Component,
-  effect,
+  OnDestroy,
+  OnInit,
   inject,
   input,
   output,
@@ -17,6 +18,7 @@ import {
 import { Close } from '../../../shared/components/close/close';
 import { MatIconModule } from '@angular/material/icon';
 import { Store } from '../../../core/state/dashboard-signal-store';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-entities',
@@ -25,7 +27,7 @@ import { Store } from '../../../core/state/dashboard-signal-store';
   styleUrl: './entities.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Entities {
+export class Entities implements OnInit, OnDestroy {
   readonly card = input<Card | null>();
   readonly devices = input<ItemDevice[]>([]);
   readonly handleSubmit = output<{
@@ -35,78 +37,89 @@ export class Entities {
   }>();
   readonly handleClose = output();
   readonly store = inject(Store);
-  selectedValue = '';
   readonly formBuilder = inject(NonNullableFormBuilder);
 
   formEntities = this.formBuilder.group({
     title: [''],
-    devices: this.formBuilder.array<SaveDevice[]>([]),
+    devices: this.formBuilder.array<FormControl<SaveDevice>>([]),
     select: [''],
   });
 
-  constructor() {
-    this.store.getDevices(null);
+  private readonly destroy$ = new Subject<void>();
 
-    effect(() => {
-      const card = this.card();
-
-      this.formEntities.controls.title.setValue(card?.title ?? '');
-
-      for (const item of card?.items ?? []) {
-        this.formEntities.controls.devices.push(
-          this.formBuilder.control({
-            label: item.label || '',
-            icon: item.icon || '',
-            status: false,
-            id: item.id || '',
-            type: item.type || '',
-          }),
-        );
-      }
-    });
-  }
-
-  onChange(event: Event): void {
-    const selectedValue = event.target;
-    if (selectedValue instanceof HTMLSelectElement) {
-      const { value } = selectedValue;
-
-      const device = this.store
-        .editDevices()
-        .find((element) => element.id === value);
-
-      if (!device) return;
-
-      this.formEntities.controls.devices.push(
-        this.formBuilder.control({
-          label: device.label,
-          icon: device.icon,
-          status: true,
-          id: device.id,
-          type: device.type,
-        }),
-      );
-      this.formEntities.get('select')?.setValue('');
-    }
-  }
-
-  getFormsControls(): FormArray<FormControl<SaveDevice>> {
+  get devicesArray(): FormArray<FormControl<SaveDevice>> {
     return this.formEntities.controls.devices;
   }
 
-  delete(id: number): void {
-    this.formEntities.controls.devices.removeAt(id);
+  ngOnInit(): void {
+    this.store.getDevices(null);
 
-    this.formEntities.updateValueAndValidity();
+    this.updateFormFromCard();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  onChange(event: Event): void {
+    const { target } = event;
+    if (!(target instanceof HTMLSelectElement)) return;
+    const selectedElement = target;
+    const { value } = selectedElement;
+
+    const device = this.store
+      .editDevices()
+      .find((element) => element.id === value);
+
+    if (!device) return;
+
+    this.devicesArray.push(
+      this.formBuilder.control({
+        label: device.label,
+        icon: device.icon,
+        status: true,
+        id: device.id,
+        type: device.type,
+      }),
+    );
+
+    this.formEntities.controls.select.setValue('');
   }
 
   onSubmit(): void {
-    const { title, devices } = this.formEntities.value;
+    if (this.formEntities.valid) {
+      const formValue = this.formEntities.getRawValue();
 
-    if (typeof title !== 'string' || !devices) {
-      return;
+      this.handleSubmit.emit({
+        id: this.card()?.id ?? '',
+        title: formValue.title,
+        devices: formValue.devices,
+      });
     }
+  }
 
-    this.handleSubmit.emit({ id: this.card()?.id ?? '', title, devices });
+  deleteDevice(index: number): void {
+    this.devicesArray.removeAt(index);
+  }
+
+  private updateFormFromCard(): void {
+    const card = this.card();
+
+    this.formEntities.controls.title.setValue(card?.title ?? '');
+
+    this.devicesArray.clear();
+
+    for (const item of card?.items ?? []) {
+      this.devicesArray.push(
+        this.formBuilder.control({
+          label: item.label || '',
+          icon: item.icon || '',
+          status: false,
+          id: item.id || '',
+          type: item.type || '',
+        }),
+      );
+    }
   }
 }

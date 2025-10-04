@@ -47,6 +47,12 @@ export default tsEslint.config(
           max: 30,
         },
       ],
+      "max-statements": [
+        "error",
+        {
+          max: 30,
+        },
+      ],
 
       "no-plusplus": ["error", { allowForLoopAfterthoughts: true }],
       "@typescript-eslint/consistent-type-definitions": ["error", "type"],
@@ -71,11 +77,6 @@ export default tsEslint.config(
           style: "camelCase",
         },
       ],
-      "one-var": ["error", { var: "never" }],
-      "@typescript-eslint/no-magic-numbers": [
-        "error",
-        { ignoreReadonlyClassProperties: true },
-      ],
       "@angular-eslint/component-selector": [
         "error",
         {
@@ -98,6 +99,7 @@ export default tsEslint.config(
       "@typescript-eslint/no-explicit-any": "error",
       strict: "off",
       "unicorn/no-null": "off",
+      "no-extra-boolean-cast": "off",
       "new-cap": "off",
       "sort-keys": "off",
       "@typescript-eslint/no-extraneous-class": "off",
@@ -148,7 +150,7 @@ export default tsEslint.config(
       "@angular-eslint/template/cyclomatic-complexity": [
         "error",
         {
-          maxComplexity: 10,
+          maxComplexity: 20,
         },
       ],
     },

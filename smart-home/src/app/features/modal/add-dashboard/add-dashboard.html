@@ -3,11 +3,11 @@
   <p>Add Dashboard</p>
 </div>
 
-<form class="form" [formGroup]="dashboardForm" (ngSubmit)="onSubmit()">
+<form class="form" [formGroup]="dashboardForm">
   <div class="field">
     <div class="content">
-      <label for="id">ID</label
-      ><input
+      <label for="id">ID</label>
+      <input
         class="input"
         required
         formControlName="id"
@@ -17,37 +17,31 @@
       />
     </div>
     <div class="error">
-      @if (
-        dashboardForm.controls["id"].errors?.["minlength"] &&
-        dashboardForm.controls.id.touched
-      ) {
-        <p>The id is too short</p>
-      }
-      @if (
-        dashboardForm.controls["id"].errors?.["maxlength"] &&
-        dashboardForm.controls.id.touched
-      ) {
-        <p>The id is too long</p>
-      }
-      @if (
-        dashboardForm.controls["id"].value.length === 0 &&
-        dashboardForm.controls.id.touched
-      ) {
-        <p>Please enter a id</p>
-      }
-      @if (
-        dashboardForm.controls["id"].errors?.["idValidator"] &&
-        dashboardForm.controls["id"].value &&
-        dashboardForm.controls.id.touched
-      ) {
-        <p>The id is not unique</p>
+      @let idCtrl = dashboardForm.controls.id;
+      @let idErrors = idCtrl.errors;
+      @let idTouched = idCtrl.touched;
+
+      @if (idTouched) {
+        @if (idErrors?.["required"]) {
+          <p>Please enter an ID</p>
+        }
+        @if (idErrors?.["minlength"]) {
+          <p>The ID is too short</p>
+        }
+        @if (idErrors?.["maxlength"]) {
+          <p>The ID is too long</p>
+        }
+        @if (idErrors?.["idNotUnique"]) {
+          <p>The ID is not unique</p>
+        }
       }
     </div>
   </div>
+
   <div class="field">
     <div class="content">
-      <label for="title">Title</label
-      ><input
+      <label for="title">Title</label>
+      <input
         required
         formControlName="title"
         class="input"
@@ -57,29 +51,27 @@
       />
     </div>
     <div class="error">
-      @if (
-        dashboardForm.controls["title"].errors?.["minlength"] &&
-        dashboardForm.controls.title.touched
-      ) {
-        <p>The title is too short</p>
-      }
-      @if (
-        dashboardForm.controls["title"].errors?.["maxlength"] &&
-        dashboardForm.controls.title.touched
-      ) {
-        <p>The title is too long</p>
-      }
-      @if (
-        dashboardForm.controls["title"].value.length === 0 &&
-        dashboardForm.controls.title.touched
-      ) {
-        <p>Please enter a title</p>
+      @let titleCtrl = dashboardForm.controls.title;
+      @let titleErrors = titleCtrl.errors;
+      @let titleTouched = titleCtrl.touched;
+
+      @if (titleTouched) {
+        @if (titleErrors?.["required"]) {
+          <p>Please enter a title</p>
+        }
+        @if (titleErrors?.["minlength"]) {
+          <p>The title is too short</p>
+        }
+        @if (titleErrors?.["maxlength"]) {
+          <p>The title is too long</p>
+        }
       }
     </div>
   </div>
+
   <div class="content">
-    <label for="select">Icon</label
-    ><select
+    <label for="select">Icon</label>
+    <select
       #selectIcon
       class="input"
       name="select"
@@ -93,22 +85,18 @@
         </option>
       }
     </select>
-    <div [class]="['error', 'select']">
-      @if (
-        dashboardForm.controls["icon"].value.length === 0 &&
-        dashboardForm.controls.icon.touched
-      ) {
+    <div class="error select">
+      @let iconCtrl = dashboardForm.controls.icon;
+      @let iconTouched = iconCtrl.touched;
+
+      @if (iconTouched && iconCtrl.hasError("required")) {
         <p>Please select icon</p>
-      } @else {}
+      }
       <mat-icon class="icon">{{ selectIcon.value }}</mat-icon>
     </div>
   </div>
-  <button
-    class="button"
-    type="button"
-    [disabled]="!dashboardForm.valid"
-    (click)="onSubmit()"
-  >
+
+  <button class="button" type="submit" [disabled]="!dashboardForm.valid">
     Create
   </button>
 </form>

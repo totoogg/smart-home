@@ -1,7 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  effect,
+  OnChanges,
+  OnInit,
+  SimpleChanges,
   inject,
   input,
   output,
@@ -20,11 +22,11 @@ import { Close } from '../../../shared/components/close/close';
   styleUrl: './rename.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Rename {
+export class Rename implements OnInit, OnChanges {
   readonly title = input<string | null>(null);
   readonly create = input<boolean>(false);
   readonly component = input<boolean>(true);
-  readonly handleRename = output<string | null>();
+  readonly handleRename = output<string>();
   readonly handleClose = output();
   readonly formBuilder = inject(NonNullableFormBuilder);
   readonly maxLength = 50;
@@ -32,7 +34,7 @@ export class Rename {
 
   modalForm = this.formBuilder.group({
     title: [
-      this.create() ? '' : this.title(),
+      '',
       [
         Validators.required,
         Validators.maxLength(this.maxLength),
@@ -41,18 +43,26 @@ export class Rename {
     ],
   });
 
-  constructor() {
-    effect(() => {
-      const titleValue = this.create() ? '' : this.title();
-      this.modalForm.controls.title.setValue(titleValue ?? '');
-    });
+  ngOnChanges(changes: SimpleChanges): void {
+    if ('title' in changes || 'create' in changes) {
+      this.updateFormValue();
+    }
+  }
+
+  ngOnInit(): void {
+    this.updateFormValue();
   }
 
   onSubmit(): void {
-    const { title } = this.modalForm.value;
     if (this.modalForm.valid) {
-      this.handleRename.emit(title ?? '');
+      const formValue = this.modalForm.getRawValue();
+      this.handleRename.emit(formValue.title);
       this.handleClose.emit();
     }
+  }
+
+  private updateFormValue(): void {
+    const titleValue = this.create() ? '' : (this.title() ?? '');
+    this.modalForm.controls.title.setValue(titleValue);
   }
 }

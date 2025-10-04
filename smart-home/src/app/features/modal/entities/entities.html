@@ -3,46 +3,56 @@
   <p>Entities card configuration</p>
 </div>
 
-<form class="form" [formGroup]="formEntities" (ngSubmit)="onSubmit()">
+<form class="form" [formGroup]="formEntities">
   <div class="field">
     <div class="content">
-      <label for="id">Title</label
-      ><input
+      <label for="title">Title</label>
+      <input
         class="input"
         required
         formControlName="title"
         placeholder="Title"
         type="text"
-        id="id"
+        id="title"
       />
     </div>
   </div>
 
   <p class="entities-title">Entities</p>
+
   <div formArrayName="devices" class="entities">
-    @for (devices of getFormsControls()["controls"]; track $index) {
+    @let deviceControls = devicesArray.controls;
+
+    @for (deviceControl of deviceControls; track $index) {
+      @let deviceValue = deviceControl.getRawValue();
+      @let deviceIcon = deviceValue.icon;
+      @let deviceLabel = deviceValue.label;
+
       <div class="entity">
-        <mat-icon class="icon">{{ devices.getRawValue().icon }}</mat-icon>
-        <p class="entity-label">{{ devices.getRawValue().label }}</p>
-        <app-close (click)="delete($index)" />
+        <mat-icon class="icon">{{ deviceIcon }}</mat-icon>
+        <p class="entity-label">{{ deviceLabel }}</p>
+        <app-close (click)="deleteDevice($index)" />
       </div>
     }
   </div>
+
+  @let selectControl = formEntities.controls.select;
+  @let editDevices = store.editDevices();
 
   <select
     class="select"
     name="select"
     id="select"
-    formControlName="select"
+    [formControl]="selectControl"
     (change)="onChange($event)"
   >
     <option value="" defaultSelected>Select an entity</option>
-    @for (item of store.editDevices(); track item.id + $index) {
+    @for (item of editDevices; track item.id) {
       <option class="option" [value]="item.id">
         {{ item.label }}
       </option>
     }
   </select>
 
-  <button class="button" type="button" (click)="onSubmit()">Save</button>
+  <button class="button" type="submit">Save</button>
 </form>

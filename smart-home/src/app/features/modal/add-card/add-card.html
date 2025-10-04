@@ -4,30 +4,43 @@
 </div>
 
 <div class="wrapper">
+  @let currentChosen = chosen();
+
   <div
     tabindex="0"
     role="button"
     class="entity"
-    [class.choose]="chosen() === 'entities'"
+    [class.choose]="currentChosen === 'entities'"
     (click)="chooseCard('entities')"
   >
     <p>Entities</p>
     <div class="show-content">
-      <div class="entities-content">
-        <mat-icon class="icon">visibility</mat-icon>
-        <p class="describe">Backup Manager state</p>
-        <p>Idle</p>
-      </div>
-      <div class="entities-content">
-        <mat-icon class="icon">brightness_6</mat-icon>
-        <p class="describe">Sun Next dawn</p>
-        <p>In 21 hours</p>
-      </div>
-      <div class="entities-content">
-        <mat-icon class="icon">brightness_6</mat-icon>
-        <p class="describe">Sun Next dust</p>
-        <p>In 14 hours</p>
-      </div>
+      @let entities =
+        [
+          {
+            icon: "visibility",
+            describe: "Backup Manager state",
+            value: "Idle",
+          },
+          {
+            icon: "brightness_6",
+            describe: "Sun Next dawn",
+            value: "In 21 hours",
+          },
+          {
+            icon: "brightness_6",
+            describe: "Sun Next dust",
+            value: "In 14 hours",
+          },
+        ];
+
+      @for (item of entities; track item.describe) {
+        <div class="entities-content">
+          <mat-icon class="icon">{{ item.icon }}</mat-icon>
+          <p class="describe">{{ item.describe }}</p>
+          <p>{{ item.value }}</p>
+        </div>
+      }
     </div>
   </div>
 
@@ -35,7 +48,7 @@
     tabindex="0"
     role="button"
     class="entity"
-    [class.choose]="chosen() === 'entity'"
+    [class.choose]="currentChosen === 'entity'"
     (click)="chooseCard('entity')"
   >
     <p>Entity</p>
@@ -52,32 +65,31 @@
     tabindex="0"
     role="button"
     class="entity"
-    [class.choose]="chosen() === 'glance'"
+    [class.choose]="currentChosen === 'glance'"
     (click)="chooseCard('glance')"
   >
     <p>Glance</p>
     <div class="glance-content">
-      <div class="show-glance">
-        <p class="glance-text">Backup Manager state</p>
-        <mat-icon class="icon">visibility</mat-icon>
-        <p>Idle</p>
-      </div>
-      <div class="show-glance">
-        <p class="glance-text">Sun Next dawn</p>
-        <mat-icon class="icon">brightness_6</mat-icon>
-        <p>In 21 hours</p>
-      </div>
-      <div class="show-glance">
-        <p class="glance-text">Sun Next dust</p>
-        <mat-icon class="icon">brightness_6</mat-icon>
-        <p>In 14 hours</p>
-      </div>
+      @let glanceItems =
+        [
+          { icon: "visibility", text: "Backup Manager state", value: "Idle" },
+          { icon: "brightness_6", text: "Sun Next dawn", value: "In 21 hours" },
+          { icon: "brightness_6", text: "Sun Next dust", value: "In 14 hours" },
+        ];
+
+      @for (item of glanceItems; track item.text) {
+        <div class="show-glance">
+          <p class="glance-text">{{ item.text }}</p>
+          <mat-icon class="icon">{{ item.icon }}</mat-icon>
+          <p>{{ item.value }}</p>
+        </div>
+      }
     </div>
   </div>
 </div>
 
 <div class="content">
-  @if (chosen()) {
+  @if (currentChosen) {
     <button type="button" class="button" (click)="addCard()">Save</button>
   }
   <button type="button" class="button" (click)="handleClose.emit()">
